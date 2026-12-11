@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>북부대공 — HTML판</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 머리: 이름 · 날짜 · 빠르기 -->
+  <header class="top">
+    <h1>북부대공</h1>
+    <span class="site">HTML판 · 구멍 가장자리의 마을</span>
+    <span class="date" id="date"></span>
+    <span class="speed" role="group" aria-label="빠르기">
+      <button type="button" data-act="speed" data-arg="0" title="띄어쓰기">멈춤</button>
+      <button type="button" data-act="speed" data-arg="1" title="1">1배</button>
+      <button type="button" data-act="speed" data-arg="3" title="2">3배</button>
+      <button type="button" data-act="speed" data-arg="8" title="3">8배</button>
+      <button type="button" data-act="speed" data-arg="16" title="4">16배</button>
+      <button type="button" data-act="speed" data-arg="32" title="5">32배</button>
+    </span>
+  </header>
+
+  <!-- 자원 카드 -->
+  <section class="res" aria-label="마을의 살림">
+    <div class="pill"><div class="k"><i class="dot" style="background:var(--gold)"></i>영주의 금고</div><div class="v" id="r-stone"></div><div class="d" id="r-stone-d"></div></div>
+    <div class="pill"><div class="k"><i class="dot" style="background:var(--frost)"></i>성의 살림</div><div class="v" id="r-fund"></div><div class="d" id="r-fund-d"></div></div>
+    <div class="pill"><div class="k"><i class="dot" style="background:var(--green)"></i>곳간</div><div class="v" id="r-food"></div><div class="d" id="r-food-d"></div></div>
+    <div class="pill"><div class="k"><i class="dot" style="background:var(--orange)"></i>나무 · 철</div><div class="v" id="r-mat"></div><div class="d" id="r-mat-d"></div></div>
+    <div class="pill"><div class="k"><i class="dot" style="background:var(--violet)"></i>주민</div><div class="v" id="r-pop"></div><div class="d" id="r-pop-d"></div></div>
+    <div class="pill"><div class="k"><i class="dot" style="background:#f2a65a"></i>모험가</div><div class="v" id="r-adv"></div><div class="d" id="r-adv-d"></div></div>
+    <div class="pill" id="p-def"><div class="k"><i class="dot" style="background:var(--red)"></i>방어력</div><div class="v" id="r-def"></div><div class="d" id="r-def-d"></div></div>
+    <div class="pill"><div class="k"><i class="dot" style="background:var(--gold)"></i>작위</div><div class="v serif" id="r-rank"></div><div class="d" id="r-rank-d"></div></div>
+  </section>
+
+  <main>
+    <!-- 왼쪽: 그림과 소식 -->
+    <div id="left">
+      <div id="stage">
+        <canvas id="scene" width="480" height="270"></canvas>
+        <div id="over"><div id="raid"></div></div>
+        <div id="advice" title="누르면 접습니다"><i>집사</i><span id="steward"></span></div>
+        <div id="fight" hidden>
+          <div class="ttl"><span class="us" id="f-us"></span><span class="them" id="f-them"></span></div>
+          <div class="duel"><i id="f-duel"></i><u></u></div>
+          <div class="sqs" id="f-sqs"></div>
+        </div>
+        <button type="button" id="skip" hidden>건너뛰기 ▸</button>
+      </div>
+      <div id="ticker" aria-label="소식"><div></div><div></div><div></div><div></div></div>
+      <p class="why" id="why" role="status"></p>
+    </div>
+
+    <!-- 오른쪽: 탭 -->
+    <div id="right">
+      <nav id="tabs" role="tablist">
+        <button type="button" role="tab" data-act="tab" data-arg="lord">영주</button>
+        <button type="button" role="tab" data-act="tab" data-arg="adv">모험가 <span id="t-adv"></span></button>
+        <button type="button" role="tab" data-act="tab" data-arg="pit">구멍 <span id="t-pit"></span></button>
+        <button type="button" role="tab" data-act="tab" data-arg="army">기사단 <span id="t-army"></span></button>
+        <button type="button" role="tab" data-act="tab" data-arg="castle">성</button>
+        <button type="button" role="tab" data-act="tab" data-arg="log">기록</button>
+      </nav>
+      <div id="panel">
+
+        <!-- 영주: 이 칸 하나로 다 된다 -->
+        <section class="tab-panel" id="tab-lord" role="tabpanel">
+          <div class="card gold-edge">
+            <h2 id="lord-head"></h2>
+            <div class="hint" id="goal-hint"></div>
+            <div class="goal" id="goal"></div>
+          </div>
+          <div class="card">
+            <h2>지금 할 일</h2>
+            <div class="todos" id="todo">
+              <div class="todo"></div><div class="todo"></div><div class="todo"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>방침 — 영주가 정하는 것은 이 셋입니다</h2>
+            <div class="pol"><b>세금</b>가벼우면 모험가가 모이고 충성합니다. 무거우면 금고는 차지만 떠납니다.</div>
+            <div class="seg big">
+              <button type="button" data-act="tax" data-arg="10">가볍게 10%</button>
+              <button type="button" data-act="tax" data-arg="20">적정 20%</button>
+              <button type="button" data-act="tax" data-arg="35">무겁게 35%</button>
+            </div>
+            <div class="pol"><b>집사의 운영 전략</b><span id="strategy-desc"></span></div>
+            <div class="seg big">
+              <button type="button" data-act="strategy" data-arg="0">고르게</button>
+              <button type="button" data-act="strategy" data-arg="1">군비 확충</button>
+              <button type="button" data-act="strategy" data-arg="2">가구와 살림</button>
+              <button type="button" data-act="strategy" data-arg="3">모험가 우대</button>
+            </div>
+            <div class="pol"><b>모험 방침</b><span id="stance-desc"></span></div>
+            <div class="seg big">
+              <button type="button" data-act="stance" data-arg="0">안전하게</button>
+              <button type="button" data-act="stance" data-arg="1">다치면 돌아온다</button>
+              <button type="button" data-act="stance" data-arg="2">끝까지 간다</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>집사에게 맡기기</h2>
+            <p class="hint">켜 두면 집사가 영주의 금고로 알아서 합니다. 끄면 위의 「지금 할 일」에 단추로 뜹니다.</p>
+            <div id="delegates"></div>
+            <div class="toggle">
+              <div class="cnt">
+                <button type="button" data-act="reserve" data-arg="-50">−</button>
+                <b id="reserve"></b>
+                <button type="button" data-act="reserve" data-arg="50">＋</button>
+              </div>
+              <div>금고에 남길 돈<div class="hint">집사는 별채 맞이와 장비를 살 때 이만큼은 금고에 남겨 둡니다. 영입 · 서임에 쓸 돈을 모으려면 올리십시오.</div></div>
+            </div>
+            <div class="row-btns">
+              <button type="button" data-act="delegateAll" data-arg="1">모두 맡긴다</button>
+              <button type="button" data-act="delegateAll" data-arg="0">모두 내가 한다</button>
+            </div>
+          </div>
+          <p class="hint">더 자세히 보거나 손수 하려면 위의 다른 칸으로 — 모험가(팀 · 별채 · 영입 · 명단 · 창고) · 구멍 · 기사단 · 성.</p>
+        </section>
+
+        <!-- 모험가 -->
+        <section class="tab-panel" id="tab-adv" role="tabpanel" hidden>
+          <div class="sub" role="group" aria-label="모험가 칸">
+            <button type="button" data-act="sub" data-arg="team">팀</button>
+            <button type="button" data-act="sub" data-arg="annex">별채</button>
+            <button type="button" data-act="sub" data-arg="recruit">영입</button>
+            <button type="button" data-act="sub" data-arg="roster">명단</button>
+            <button type="button" data-act="sub" data-arg="store">창고와 장터</button>
+          </div>
+          <div id="adv-body"></div>
+        </section>
+
+        <!-- 구멍 -->
+        <section class="tab-panel" id="tab-pit" role="tabpanel" hidden>
+          <div id="pit-body"></div>
+        </section>
+
+        <!-- 기사단 -->
+        <section class="tab-panel" id="tab-army" role="tabpanel" hidden>
+          <div id="army-body"></div>
+        </section>
+
+        <!-- 성 -->
+        <section class="tab-panel" id="tab-castle" role="tabpanel" hidden>
+          <div id="castle-body"></div>
+        </section>
+
+        <!-- 기록 -->
+        <section class="tab-panel" id="tab-log" role="tabpanel" hidden>
+          <div class="card">
+            <h2>화면</h2>
+            <div class="toggle"><button type="button" data-act="option" data-arg="noScene"></button><div>범람과 싸우는 장면을 보여 준다<div class="hint">싸움이 벌어지면 그림 위에서 범람이 방벽에 부딪힙니다. 빠르기가 빠를수록 짧게 지나갑니다.</div></div></div>
+            <div class="toggle"><button type="button" data-act="option" data-arg="skipWonReport"></button><div>이긴 싸움은 창을 띄우지 않고 넘긴다<div class="hint">오래 돌려 보며 지켜볼 때 켜 두십시오. 뚫린 싸움은 언제나 알립니다.</div></div></div>
+          </div>
+          <div class="card">
+            <h2>씨앗 <span class="sub-h" id="seed"></span></h2>
+            <p class="hint">같은 씨앗이면 같은 마을이 됩니다.</p>
+            <div class="cnt">
+              <input type="text" inputmode="numeric" id="seed-input" placeholder="씨앗 (비우면 아무것이나)" aria-label="씨앗">
+              <button type="button" class="danger" data-act="restart">처음부터</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>연대기</h2>
+            <div class="log" id="chronicle"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="foot-note">북부대공 HTML판 · index.html · styles.css · script.js 세 파일 · 성은 집사가 키우고, 영주는 방침을 정합니다 · 저장은 이 브라우저에 자동으로 남습니다 · 띄어쓰기 = 멈춤 · 1 2 3 4 5 = 빠르기</div>
+</div>
+
+<!-- 싸움 보고 창 -->
+<div class="modal" id="battle" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="battle-title">
+    <h2 id="battle-title"></h2>
+    <div class="sub-line" id="battle-sub"></div>
+    <div class="vs"><span id="battle-us"></span><div class="vsbar"><i id="battle-bar"></i></div><span id="battle-them"></span></div>
+    <div class="card">
+      <h3>전공 — 기사단 · 병사대 · 모험단</h3>
+      <div id="battle-units"></div>
+      <button type="button" class="link" id="battle-more"></button>
+    </div>
+    <ul id="battle-lines"></ul>
+    <div class="foot"><button type="button" class="big" id="battle-close">확인</button></div>
+  </div>
+</div>
+
+<!-- 끝 창 -->
+<div class="modal" id="ending" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+    <h2 id="ending-title"></h2>
+    <div class="sub-line" id="ending-sub"></div>
+    <p class="big-name" id="ending-name"></p>
+    <ul id="ending-lines"></ul>
+    <div class="foot">
+      <button type="button" class="big gold" id="ending-continue">계속 다스린다</button>
+      <button type="button" class="big danger" id="ending-restart">처음부터</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
