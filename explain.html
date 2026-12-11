@@ -30,23 +30,29 @@ header.top h1 { font-family: var(--serif); font-size: 20px; margin: 0; }
 header.top .dim { color: var(--dim); font-size: 13px; }
 header.top a { margin-left: auto; font-size: 13px; }
 
-.xp { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr); gap: 12px; padding: 0 14px 18px; align-items: start; }
-.stagewrap { position: sticky; top: 8px; }
+/* 넓은 화면: 왼쪽에 게임(붙어 있음), 오른쪽 위에 단추 → 아래에 자세한 설명
+   좁은 화면: 단추 → 게임 → 자세한 설명 (위에서 아래로) */
+.xp { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr); grid-template-areas: "stage controls" "stage details"; gap: 12px; padding: 0 14px 18px; align-items: start; }
+.controls { grid-area: controls; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.stagewrap { grid-area: stage; position: sticky; top: 8px; }
+.details { grid-area: details; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
 .frame-box { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #000; }
 .frame-box iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: var(--bg); }
-#now { margin: 8px 0 0; min-height: 3.2em; padding: 8px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; }
+#now { margin: 0 12px 12px; min-height: 3.2em; padding: 8px 10px; border-radius: 8px; background: #0b0f16; border: 1px solid var(--line); font-size: 13px; }
 #now b { color: var(--gold); }
 .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--dim); margin-top: 6px; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
-.notes { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
-.notes nav { display: flex; border-bottom: 1px solid var(--line); }
-.notes nav button { flex: 1; border: 0; border-radius: 0; background: none; color: var(--dim); padding: 9px 4px; font-size: 14px; border-bottom: 2px solid transparent; }
-.notes nav button[aria-selected="true"] { color: #fff; }
-.notes nav button[data-k="html"][aria-selected="true"] { border-bottom-color: var(--c-html); }
-.notes nav button[data-k="css"][aria-selected="true"] { border-bottom-color: var(--c-css); }
-.notes nav button[data-k="js"][aria-selected="true"] { border-bottom-color: var(--c-js); }
-.notes nav button[data-k="all"][aria-selected="true"] { border-bottom-color: var(--violet); }
+.controls nav { display: flex; border-bottom: 1px solid var(--line); }
+.controls nav button { flex: 1; border: 0; border-radius: 0; background: none; color: var(--dim); padding: 9px 4px; font-size: 14px; border-bottom: 2px solid transparent; }
+.controls nav button[aria-selected="true"] { color: #fff; }
+.controls nav button[data-k="html"][aria-selected="true"] { border-bottom-color: var(--c-html); }
+.controls nav button[data-k="css"][aria-selected="true"] { border-bottom-color: var(--c-css); }
+.controls nav button[data-k="js"][aria-selected="true"] { border-bottom-color: var(--c-js); }
+.controls nav button[data-k="all"][aria-selected="true"] { border-bottom-color: var(--violet); }
+.btnpane { padding: 10px 12px 8px; }
+.btnpane[hidden] { display: none; }
+.lead { margin: 0 0 8px; font-size: 12px; color: var(--dim); }
 .pane { padding: 10px 12px; }
 .pane[hidden] { display: none; }
 .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
@@ -60,14 +66,16 @@ header.top a { margin-left: auto; font-size: 13px; }
 .fix li { margin: 3px 0; }
 .fix .no { color: var(--red); } .fix .yes { color: var(--green); }
 
-/* 눌러 보는 줄 */
-.try { list-style: none; margin: 0; padding: 0; }
-.try li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
-.try li:hover { border-color: var(--line); background: rgba(255, 255, 255, 0.03); }
-.try li.on { border-color: var(--gold); background: rgba(240, 198, 116, 0.08); }
-.try code { font-family: var(--mono); font-size: 12px; color: var(--gold); white-space: nowrap; }
-.try small { display: block; color: var(--dim); font-size: 12px; }
-.try .demo { color: var(--green); font-size: 12px; }
+/* 눌러서 보기 단추 */
+.trybtns { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.trybtn { display: block; text-align: left; padding: 6px 9px; line-height: 1.35; background: var(--panel2); }
+.trybtn code { display: block; font-family: var(--mono); font-size: 12px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trybtn span { display: block; font-size: 12px; color: var(--ink); }
+.trybtn small { display: inline-block; margin-top: 2px; color: var(--green); font-size: 11px; }
+.trybtn.on { border-color: var(--gold); background: rgba(240, 198, 116, 0.12); box-shadow: 0 0 0 1px var(--gold) inset; }
+.k-html .trybtn.on, #btn-html .trybtn.on { border-color: var(--c-html); background: rgba(111, 180, 255, 0.12); box-shadow: 0 0 0 1px var(--c-html) inset; }
+#btn-js .trybtn.on { border-color: var(--c-js); background: rgba(143, 214, 148, 0.12); box-shadow: 0 0 0 1px var(--c-js) inset; }
+#btn-all .trybtn.on { border-color: var(--violet); background: rgba(197, 163, 255, 0.12); box-shadow: 0 0 0 1px var(--violet) inset; }
 
 /* 접힌 코드 — 펼치면 그 안에서만 스크롤 */
 details.code { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; background: #0b0f16; }
@@ -88,8 +96,9 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
 .hint { color: var(--dim); font-size: 12px; margin: 4px 0 0; }
 
 @media (max-width: 1000px) {
-  .xp { grid-template-columns: 1fr; }
+  .xp { grid-template-columns: 1fr; grid-template-areas: "controls" "stage" "details"; }
   .stagewrap { position: static; }
+  .trybtns { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
 </style>
 </head>
@@ -101,20 +110,26 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
 </header>
 
 <div class="xp">
-  <section class="stagewrap" aria-label="게임 화면">
-    <div class="frame-box" id="frameBox"><iframe id="game" src="index.html?demo" title="북부대공 게임 화면"></iframe></div>
-    <p id="now">설명을 누르면 여기에 무엇을 짚었는지 나옵니다. 게임은 진짜 판과 따로 저장되니 마음껏 눌러 보셔도 됩니다.</p>
-    <div class="legend"><span><i style="background:var(--c-html)"></i>HTML — 무엇이 있나</span><span><i style="background:var(--c-css)"></i>CSS — 어떻게 보이나</span><span><i style="background:var(--c-js)"></i>JavaScript — 무엇이 바뀌나</span></div>
-  </section>
-
-  <section class="notes" aria-label="설명">
+  <section class="controls" aria-label="눌러 보기">
     <nav role="tablist">
       <button type="button" role="tab" data-k="html" aria-selected="true">HTML</button>
       <button type="button" role="tab" data-k="css">CSS</button>
       <button type="button" role="tab" data-k="js">JavaScript</button>
       <button type="button" role="tab" data-k="all">세 파일이 만나는 곳</button>
     </nav>
+    <div class="btnpane" id="btn-html"><p class="lead">눌러서 보기 — 화면에 「무엇이」 있나</p><div class="trybtns" id="try-html"></div></div>
+    <div class="btnpane" id="btn-css" hidden><p class="lead">눌러서 보기 — 규칙 하나가 화면을 바꾼다</p><div class="trybtns" id="try-css"></div></div>
+    <div class="btnpane" id="btn-js" hidden><p class="lead">눌러서 보기 — JavaScript가 바꾸는 곳</p><div class="trybtns" id="try-js"></div></div>
+    <div class="btnpane" id="btn-all" hidden><p class="lead">눌러서 보기 — 「무겁게 35%」를 누르는 장면을 네 걸음으로 나눠 보여 줍니다. 파랑 = HTML, 금색 = CSS, 초록 = JavaScript.</p><div class="trybtns" id="try-all"></div></div>
+    <p id="now">위의 단추를 누르면, 무엇을 짚었는지 여기에 나오고 아래 게임 화면에서 그 부분이 빛납니다.</p>
+  </section>
 
+  <section class="stagewrap" aria-label="게임 화면">
+    <div class="frame-box" id="frameBox"><iframe id="game" src="index.html?demo" title="북부대공 게임 화면"></iframe></div>
+    <div class="legend"><span><i style="background:var(--c-html)"></i>HTML — 무엇이 있나</span><span><i style="background:var(--c-css)"></i>CSS — 어떻게 보이나</span><span><i style="background:var(--c-js)"></i>JavaScript — 무엇이 바뀌나</span></div>
+  </section>
+
+  <section class="details" aria-label="자세한 설명">
     <!-- HTML -->
     <div class="pane" id="pane-html">
       <div class="card k-html">
@@ -130,11 +145,7 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
           <li><span class="yes">✓</span> 작동하는 버튼의 영역이 아니다 — 맞습니다. 누르면 무엇을 할지는 JavaScript. 이 게임의 단추에는 <code>data-act="tax"</code> 같은 <b>이름표</b>만 붙어 있습니다.</li>
         </ul>
       </div>
-      <div class="card">
-        <h3>눌러 보기 — 게임 화면의 구조</h3>
-        <ul class="try" id="try-html"></ul>
-        <details class="code" data-file="index.html"><summary>index.html 전문 <small>펼치면 이 안에서 스크롤 · 줄을 누르면 그 칸이 빛남</small></summary><pre class="codeview" id="code-html"></pre></details>
-      </div>
+      <details class="code" data-file="index.html"><summary>index.html 전문 <small>펼치면 이 안에서 스크롤 · 줄을 누르면 그 칸이 빛남</small></summary><pre class="codeview" id="code-html"></pre></details>
     </div>
 
     <!-- CSS -->
@@ -152,11 +163,7 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
           <li><span class="yes">✓</span> 화면에 보이는 최종 디자인을 담당한다 — 맞습니다.</li>
         </ul>
       </div>
-      <div class="card">
-        <h3>눌러 보기 — 규칙 하나가 화면을 바꾼다</h3>
-        <ul class="try" id="try-css"></ul>
-        <details class="code" data-file="styles.css"><summary>styles.css 전문 <small>펼치면 이 안에서 스크롤 · 규칙 한 줄을 누르거나 글자를 끌어 고르면 그 규칙이 꾸미는 칸이 빛남</small></summary><pre class="codeview" id="code-css"></pre></details>
-      </div>
+      <details class="code" data-file="styles.css"><summary>styles.css 전문 <small>펼치면 이 안에서 스크롤 · 규칙 한 줄을 누르거나 글자를 끌어 고르면 그 규칙이 꾸미는 칸이 빛남</small></summary><pre class="codeview" id="code-css"></pre></details>
     </div>
 
     <!-- JavaScript -->
@@ -174,11 +181,7 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
           <li><span class="yes">＋</span> 화면을 고치는 것도 JavaScript다. HTML은 처음 틀만 주고, 숫자 · 소식 · 명단은 JavaScript가 계속 채워 넣는다.</li>
         </ul>
       </div>
-      <div class="card">
-        <h3>눌러 보기 — JavaScript가 바꾸는 곳</h3>
-        <ul class="try" id="try-js"></ul>
-        <details class="code" data-file="script.js"><summary>script.js 전문 <small>펼치면 이 안에서 스크롤 · 함수 줄을 누르면 그 함수가 그리는 칸이 빛남</small></summary><pre class="codeview" id="code-js"></pre></details>
-      </div>
+      <details class="code" data-file="script.js"><summary>script.js 전문 <small>펼치면 이 안에서 스크롤 · 함수 줄을 누르면 그 함수가 그리는 칸이 빛남</small></summary><pre class="codeview" id="code-js"></pre></details>
     </div>
 
     <!-- 세 파일이 만나는 곳 -->
@@ -186,11 +189,6 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
       <div class="card k-all">
         <h2>세 파일이 만나는 곳</h2>
         <p class="def"><code>index.html</code> 이 나머지 둘을 부른다 — <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code> 와 <code>&lt;script src="script.js"&gt;</code>. 그 뒤로는 <b>JavaScript가 HTML의 칸을 찾아 고치고, CSS는 그 칸에 붙은 꼬리표에 맞춰 모양을 바꾼다.</b></p>
-      </div>
-      <div class="card">
-        <h3>단추 하나로 따라가 보기</h3>
-        <ul class="try" id="try-all"></ul>
-        <p class="hint">「무겁게 35%」를 누르는 장면을 네 걸음으로 나눠 보여 줍니다. 파랑 = HTML, 금색 = CSS, 초록 = JavaScript.</p>
       </div>
       <div class="card">
         <h3>규칙은 화면을 모른다</h3>
@@ -337,35 +335,41 @@ const TRY = {
 };
 
 let pane = 'html';
+// 탭 바로 아래의 「눌러서 보기」 단추들
 function drawTry() {
   for (const k of Object.keys(TRY)) {
-    const ul = $('try-' + k);
-    ul.replaceChildren(...TRY[k].map((it, i) => {
-      const li = document.createElement('li');
-      li.dataset.k = k; li.dataset.i = i;
+    $('try-' + k).replaceChildren(...TRY[k].map((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'trybtn';
+      b.dataset.k = k; b.dataset.i = i;
       const c = document.createElement('code'); c.textContent = it.code;
-      const d = document.createElement('div'); d.textContent = it.text;
-      if (it.demo) { const s = document.createElement('small'); s.className = 'demo'; s.textContent = '▶ 눌러서 직접 보기'; d.appendChild(s); }
-      li.append(c, d);
-      return li;
+      const d = document.createElement('span'); d.textContent = it.text;
+      b.append(c, d);
+      if (it.demo) { const s = document.createElement('small'); s.textContent = '▶ 직접 해 보기'; b.appendChild(s); }
+      return b;
     }));
   }
 }
 drawTry();
 
+const narrowView = () => matchMedia('(max-width: 1000px)').matches;
 document.addEventListener('click', e => {
-  const tab = e.target.closest('.notes nav button');
+  const tab = e.target.closest('.controls nav button');
   if (tab) {
     pane = tab.dataset.k;
-    document.querySelectorAll('.notes nav button').forEach(b => b.setAttribute('aria-selected', String(b === tab)));
+    document.querySelectorAll('.controls nav button').forEach(b => b.setAttribute('aria-selected', String(b === tab)));
+    document.querySelectorAll('.btnpane').forEach(p => { p.hidden = p.id !== 'btn-' + pane; });
     document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== 'pane-' + pane; });
     return;
   }
-  const li = e.target.closest('.try li');
-  if (li) {
-    document.querySelectorAll('.try li.on').forEach(x => x.classList.remove('on'));
-    li.classList.add('on');
-    runItem(TRY[li.dataset.k][Number(li.dataset.i)], li.dataset.k);
+  const btn = e.target.closest('.trybtn');
+  if (btn) {
+    document.querySelectorAll('.trybtn.on').forEach(x => x.classList.remove('on'));
+    btn.classList.add('on');
+    runItem(TRY[btn.dataset.k][Number(btn.dataset.i)], btn.dataset.k);
+    // 좁은 화면에서는 단추 아래의 게임 화면이 보이게 살짝 내려 준다
+    if (narrowView()) { const st = document.querySelector('.stagewrap').getBoundingClientRect(); if (st.top > innerHeight * 0.6) window.scrollBy({ top: st.top - innerHeight * 0.35, behavior: 'smooth' }); }
   }
 });
 
