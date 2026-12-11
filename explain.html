@@ -117,11 +117,11 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
       <button type="button" role="tab" data-k="js">JavaScript</button>
       <button type="button" role="tab" data-k="all">세 파일이 만나는 곳</button>
     </nav>
-    <div class="btnpane" id="btn-html"><p class="lead">눌러서 보기 — 화면에 「무엇이」 있나</p><div class="trybtns" id="try-html"></div></div>
-    <div class="btnpane" id="btn-css" hidden><p class="lead">눌러서 보기 — 규칙 하나가 화면을 바꾼다</p><div class="trybtns" id="try-css"></div></div>
-    <div class="btnpane" id="btn-js" hidden><p class="lead">눌러서 보기 — JavaScript가 바꾸는 곳</p><div class="trybtns" id="try-js"></div></div>
-    <div class="btnpane" id="btn-all" hidden><p class="lead">눌러서 보기 — 「무겁게 35%」를 누르는 장면을 네 걸음으로 나눠 보여 줍니다. 파랑 = HTML, 금색 = CSS, 초록 = JavaScript.</p><div class="trybtns" id="try-all"></div></div>
-    <p id="now">위의 단추를 누르면, 무엇을 짚었는지 여기에 나오고 아래 게임 화면에서 그 부분이 빛납니다.</p>
+    <div class="btnpane" id="btn-html"><p class="lead">눌러 보세요 — 게임 화면에 「무엇이」 있는지 하나씩 짚어 줄게요</p><div class="trybtns" id="try-html"></div></div>
+    <div class="btnpane" id="btn-css" hidden><p class="lead">눌러 보세요 — CSS 규칙 하나가 화면을 어떻게 바꾸는지 보여 줄게요</p><div class="trybtns" id="try-css"></div></div>
+    <div class="btnpane" id="btn-js" hidden><p class="lead">눌러 보세요 — JavaScript가 무엇을 바꾸는지 보여 줄게요</p><div class="trybtns" id="try-js"></div></div>
+    <div class="btnpane" id="btn-all" hidden><p class="lead">눌러 보세요 — 「무겁게 35%」 버튼 하나가 눌릴 때 세 파일이 차례로 일하는 모습을 네 걸음으로 보여 줄게요 (파랑 = HTML, 금색 = CSS, 초록 = JavaScript)</p><div class="trybtns" id="try-all"></div></div>
+    <p id="now">위의 단추를 하나 눌러 보세요. 무엇을 짚었는지 여기에서 설명해 주고, 게임 화면에서 그 부분이 빛나요.</p>
   </section>
 
   <section class="stagewrap" aria-label="게임 화면">
@@ -133,16 +133,18 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
     <!-- HTML -->
     <div class="pane" id="pane-html">
       <div class="card k-html">
-        <h2>HTML — 구조: 화면에 「무엇이」 있는가</h2>
-        <p class="def">버튼 · 글자 · 그림판 · 탭 · 창 같은 <b>요소를 직접 만들고</b>, 어느 상자 안에 무엇이 들어가는지 <b>양파 껍질처럼 겹겹이</b>(부모 · 자식) 담는다. 눌렀을 때 펼쳐질 <b>숨겨진 영역</b>(다른 탭의 내용, 싸움 보고 창)도 미리 만들어 두고 감춰 둔다. 화면의 <b>글자 내용</b>과 <b>순서</b>도 HTML의 몫.</p>
-        <p class="like">비유 — 집의 <b>방과 가구 목록</b>. 「거실 안에 소파, 소파 옆에 탁자」까지. 벽지 색과 가구 사이 간격은 CSS, 전등을 켜는 일은 JavaScript.</p>
+        <h2>HTML — 화면에 「무엇이」 있는지 적는 설계도</h2>
+        <p class="def">HTML은 화면에 <b>무엇이 있는지</b>를 적어 두는 설계도예요. 버튼, 글자, 그림을 그릴 판, 탭, 알림 창 같은 화면의 부품을 하나씩 만들어요. 이 부품 하나를 <b>「요소」</b>라고 불러요.</p>
+        <p class="def">요소는 상자라고 생각하면 쉬워요. 큰 상자 안에 작은 상자가 들어가고, 그 안에 또 상자가 들어가요. 그래서 <b>양파 껍질처럼 여러 겹</b>으로 싸여 있어요. 위의 「양파 껍질」 단추를 누르면 실제 게임에서 세 겹이 한꺼번에 빛나요.</p>
+        <p class="def">지금은 안 보이지만 나중에 나타날 부분 — 다른 탭의 내용이나, 괴물 떼를 막은 뒤에 뜨는 결과 창 — 도 HTML에 <b>미리 만들어 두고 숨겨</b> 둬요. 화면에 쓰인 <b>글자</b>와 부품의 <b>순서</b>도 HTML이 정해요.</p>
+        <p class="like">비유하면 — 집의 <b>방과 가구 목록</b>이에요. 「거실이 있고, 거실 안에 소파가 있고, 소파 옆에 탁자가 있다」까지가 HTML이에요. 벽지 색이나 가구 사이 간격은 CSS가, 스위치를 누르면 불이 켜지게 하는 일은 JavaScript가 맡아요.</p>
       </div>
       <div class="card">
-        <h3>헷갈리기 쉬운 곳</h3>
+        <h3>선생님의 한마디 — 헷갈리기 쉬운 곳</h3>
         <ul class="fix">
-          <li><span class="no">✗</span> 버튼 사이를 얼마나 띄울지(GAP), 화면 왼쪽 · 오른쪽 · 몇 단에 놓을지 → <span class="yes">CSS가 정한다.</span> HTML은 「왼쪽 상자 · 오른쪽 상자가 이 순서로 있다」까지만. (CSS 칸의 「한 단으로 바꿔 보기」를 눌러 보세요 — HTML은 그대로인데 배치가 바뀝니다)</li>
-          <li><span class="no">✗</span> 이미 만들어진 위젯을 배치한다 → <span class="yes">HTML이 단추 · 칸 자체를 만든다.</span> (<code>&lt;button&gt;</code> 한 줄이 단추 하나)</li>
-          <li><span class="yes">✓</span> 작동하는 버튼의 영역이 아니다 — 맞습니다. 누르면 무엇을 할지는 JavaScript. 이 게임의 단추에는 <code>data-act="tax"</code> 같은 <b>이름표</b>만 붙어 있습니다.</li>
+          <li><span class="no">✗</span> 「버튼을 어디에 놓을지, 버튼 사이를 얼마나 띄울지(GAP)도 HTML이 정한다」 → <span class="yes">이건 CSS가 해요.</span> HTML은 「왼쪽 상자, 오른쪽 상자가 이 순서로 있다」까지만 말해요. CSS 탭의 「두 칸 나누기」 단추를 눌러 보면, HTML은 그대로인데 배치만 바뀌는 걸 볼 수 있어요.</li>
+          <li><span class="no">✗</span> 「이미 만들어진 위젯을 가져다 놓는다」 → <span class="yes">HTML이 버튼과 칸을 직접 만들어요.</span> <code>&lt;button&gt;</code> 한 줄을 쓰면 버튼이 하나 생겨요.</li>
+          <li><span class="yes">✓</span> 「작동하는 버튼의 영역이 아니다」 — 정확해요! 누르면 무엇을 할지는 JavaScript가 정해요. 이 게임의 버튼에는 <code>data-act="tax"</code>처럼 「이 버튼은 세금 버튼이에요」라는 <b>이름표</b>만 붙어 있어요.</li>
         </ul>
       </div>
       <details class="code" data-file="index.html"><summary>index.html 전문 <small>펼치면 이 안에서 스크롤 · 줄을 누르면 그 칸이 빛남</small></summary><pre class="codeview" id="code-html"></pre></details>
@@ -151,16 +153,18 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
     <!-- CSS -->
     <div class="pane" id="pane-css" hidden>
       <div class="card k-css">
-        <h2>CSS — 표현: 「어떻게」 보이는가</h2>
-        <p class="def">HTML이 만든 요소에 <b>「이런 요소는(선택자) 이렇게 보여라(속성)」</b>라는 규칙을 붙인다. 색 · 글꼴 · 크기 · 테두리뿐 아니라 <b>배치도 CSS의 몫</b> — 두 단으로 나누기(<code>grid</code>), 나란히 놓기(<code>flex</code>), 사이 띄우기(<code>gap</code> · <code>margin</code> · <code>padding</code>), 그림 위에 얹기(<code>position</code>), 좁은 화면에서 한 단으로(<code>@media</code>). 마우스를 올렸을 때 · 눌린 상태 · 누를 수 없을 때처럼 <b>상태에 따른 모양</b>도 미리 정해 둔다. 최종 디자인을 담당한다.</p>
-        <p class="like">비유 — 한컴의 <b>서식</b>: 다단 나누기 · 문단 간격 · 글꼴 · 색 · 테두리. 내용(HTML)은 그대로 두고 모양만 바꾼다.</p>
+        <h2>CSS — 부품을 「어떻게」 보이게 할지 정하는 꾸밈 규칙</h2>
+        <p class="def">CSS는 HTML이 만든 부품을 어떻게 보이게 할지 정하는 규칙 모음이에요. 규칙은 늘 <b>「이런 부품은 → 이렇게 보여라」</b> 모양으로 적어요. 예를 들어 <code>.pill { border-radius: 8px; }</code> 는 「카드(pill)는 → 모서리를 8px만큼 둥글게」라는 뜻이에요. 앞부분(<code>.pill</code>)을 <b>선택자</b>, 중괄호 안(<code>border-radius: 8px</code>)을 <b>속성</b>이라고 불러요.</p>
+        <p class="def">색깔, 글꼴, 크기, 테두리뿐 아니라 <b>「어디에 놓을지」도 CSS가 정해요.</b> 화면을 두 칸으로 나누기(<code>grid</code>), 버튼을 나란히 세우기(<code>flex</code>), 부품 사이 띄우기(<code>gap</code>), 그림 위에 글자 상자 얹기(<code>position</code>), 화면이 좁으면 한 줄로 쌓기(<code>@media</code>)가 모두 CSS예요.</p>
+        <p class="def">마우스를 올렸을 때, 눌려 있을 때, 누를 수 없을 때 모양이 어떻게 바뀔지도 미리 적어 둬요. 그래서 우리가 눈으로 보는 <b>최종 디자인은 CSS가 담당</b>해요.</p>
+        <p class="like">비유하면 — 한글 프로그램의 <b>서식</b>이에요. 다단 나누기, 문단 간격, 글꼴, 색, 테두리. 글의 내용(HTML)은 그대로 두고 모양만 바꾸죠.</p>
       </div>
       <div class="card">
-        <h3>헷갈리기 쉬운 곳</h3>
+        <h3>선생님의 한마디 — 헷갈리기 쉬운 곳</h3>
         <ul class="fix">
-          <li><span class="no">✗</span> 버튼의 이미지를 담는 틀 → <span class="yes">모양의 「규칙」 모음이다.</span> 그림을 담지 않고, 「금색 테두리 · 둥근 모서리 · 12px 띄움」 같은 규칙을 적는다.</li>
-          <li><span class="no">✗</span> 백엔드보다 프론트엔드 → <span class="yes">HTML · CSS · JavaScript 셋 다 브라우저에서 도는 프론트엔드.</span> 백엔드는 따로 있는 서버(데이터베이스 등)이고, 이 게임에는 서버가 없다. CSS와 JavaScript를 가르는 기준은 「모양이냐, 동작이냐」.</li>
-          <li><span class="yes">✓</span> 화면에 보이는 최종 디자인을 담당한다 — 맞습니다.</li>
+          <li><span class="no">✗</span> 「버튼의 이미지를 담는 틀」 → <span class="yes">CSS는 그림을 담지 않아요.</span> 「금색 테두리, 둥근 모서리, 12px 띄우기」 같은 <b>모양의 규칙</b>을 적어요.</li>
+          <li><span class="no">✗</span> 「백엔드보다는 프론트엔드」 → <span class="yes">HTML, CSS, JavaScript는 셋 다 여러분 컴퓨터의 브라우저 안에서 돌아가요.</span> 이걸 프론트엔드라고 해요. 백엔드는 멀리 있는 서버를 말하는데, 이 게임에는 서버가 없어요. CSS와 JavaScript를 나누는 기준은 「모양이냐, 움직임이냐」예요.</li>
+          <li><span class="yes">✓</span> 「화면에 보이는 최종 디자인을 담당한다」 — 맞아요!</li>
         </ul>
       </div>
       <details class="code" data-file="styles.css"><summary>styles.css 전문 <small>펼치면 이 안에서 스크롤 · 규칙 한 줄을 누르거나 글자를 끌어 고르면 그 규칙이 꾸미는 칸이 빛남</small></summary><pre class="codeview" id="code-css"></pre></details>
@@ -169,16 +173,24 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
     <!-- JavaScript -->
     <div class="pane" id="pane-js" hidden>
       <div class="card k-js">
-        <h2>JavaScript — 동작: 「무엇을 하면 무엇이 바뀌는가」</h2>
-        <p class="def"><b>「A를 누르면 → C라는 규칙(함수 · 계산)을 거쳐 → B라는 결과」</b>를 만든다. 계산만이 아니라 ① 게임의 <b>상태</b>(금고 · 사람 · 날짜)를 기억하고 ② <b>시간</b>이 흐르게 하고 ③ 그 결과를 HTML · CSS에 <b>반영해 화면을 다시 그리고</b>(글자 바꾸기 · 꼬리표 붙이기 · 그림판에 그리기) ④ <b>저장</b>한다. 게임의 숫자 「설정」은 <code>script.js</code> 맨 위 <code>CFG</code> 에 모여 있다.</p>
-        <p class="like">비유 — 집의 <b>전기와 배관</b>. 스위치(단추)를 누르면 전등(화면)이 켜지게 이어 주는 것.</p>
+        <h2>JavaScript — 「무엇을 하면 무엇이 바뀌는지」 정하는 움직임</h2>
+        <p class="def">JavaScript는 <b>「무엇을 하면 무엇이 바뀌는지」</b>를 정하는 프로그래밍 언어예요. 버튼을 누르면(A) → 미리 정해 둔 계산과 순서를 거쳐(C) → 화면에 결과가 나타나요(B). 이 A → C → B 흐름이 JavaScript가 하는 일의 핵심이에요.</p>
+        <p class="def">이 게임에서 JavaScript가 하는 일을 넷으로 나눠 볼게요.</p>
+        <ul class="fix">
+          <li><b>① 기억하기</b> — 금고에 돈이 얼마 있는지, 마을에 누가 사는지, 오늘이 며칠인지를 기억해요. 이걸 <b>「상태」</b>라고 불러요.</li>
+          <li><b>② 시간 흐르게 하기</b> — 몇 초마다 게임 속 하루를 넘겨요.</li>
+          <li><b>③ 화면 고치기</b> — 바뀐 숫자를 HTML 부품에 다시 써 넣고, 그림판에 마을을 그려요.</li>
+          <li><b>④ 저장하기</b> — 창을 닫았다 다시 열어도 이어지게 브라우저에 적어 둬요.</li>
+        </ul>
+        <p class="def">게임에 쓰이는 숫자(하루가 몇 초인지, 괴물 떼가 얼마나 센지)는 <code>script.js</code> 맨 위의 <code>CFG</code>라는 표에 모여 있어요.</p>
+        <p class="like">비유하면 — 집의 <b>전기와 배관</b>이에요. 스위치(버튼)를 누르면 전등(화면)이 켜지도록 이어 주는 일이죠.</p>
       </div>
       <div class="card">
-        <h3>헷갈리기 쉬운 곳</h3>
+        <h3>선생님의 한마디 — 헷갈리기 쉬운 곳</h3>
         <ul class="fix">
-          <li><span class="no">✗</span> 백엔드에서 값을 계산 → <span class="yes">이 게임의 JavaScript는 브라우저 안(프론트엔드)에서 돈다.</span> (JavaScript를 서버에서 돌릴 수도 있지만, 여기서는 아니다)</li>
-          <li><span class="yes">✓</span> A 버튼 클릭 → C 중간식 → B 결과 — 정확합니다. 아래 「세 파일이 만나는 곳」에서 단추 하나로 따라가 보세요.</li>
-          <li><span class="yes">＋</span> 화면을 고치는 것도 JavaScript다. HTML은 처음 틀만 주고, 숫자 · 소식 · 명단은 JavaScript가 계속 채워 넣는다.</li>
+          <li><span class="no">✗</span> 「백엔드에서 값을 계산한다」 → <span class="yes">이 게임의 JavaScript는 멀리 있는 서버가 아니라 여러분 브라우저 안에서 돌아가요.</span> (JavaScript를 서버에서 돌리는 방법도 있지만, 이 게임은 아니에요.)</li>
+          <li><span class="yes">✓</span> 「A 버튼 클릭 → C 중간식 → B 결과」 — 정확해요! 「세 파일이 만나는 곳」 탭에서 버튼 하나가 눌릴 때를 네 걸음으로 따라가 보세요.</li>
+          <li><span class="yes">＋</span> 하나 더: 화면을 고쳐 쓰는 것도 JavaScript예요. HTML은 처음 틀만 주고, 숫자, 소식, 명단은 JavaScript가 계속 채워 넣어요.</li>
         </ul>
       </div>
       <details class="code" data-file="script.js"><summary>script.js 전문 <small>펼치면 이 안에서 스크롤 · 함수 줄을 누르면 그 함수가 그리는 칸이 빛남</small></summary><pre class="codeview" id="code-js"></pre></details>
@@ -188,11 +200,12 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
     <div class="pane" id="pane-all" hidden>
       <div class="card k-all">
         <h2>세 파일이 만나는 곳</h2>
-        <p class="def"><code>index.html</code> 이 나머지 둘을 부른다 — <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code> 와 <code>&lt;script src="script.js"&gt;</code>. 그 뒤로는 <b>JavaScript가 HTML의 칸을 찾아 고치고, CSS는 그 칸에 붙은 꼬리표에 맞춰 모양을 바꾼다.</b></p>
+        <p class="def">게임을 열면 브라우저는 먼저 <code>index.html</code>을 읽어요. 그 안에 「이 꾸밈 규칙도 읽어라」(<code>&lt;link href="styles.css"&gt;</code>), 「이 움직임도 읽어라」(<code>&lt;script src="script.js"&gt;</code>)라는 두 줄이 있어서 나머지 두 파일을 불러와요.</p>
+        <p class="def">그다음부터 셋은 이렇게 함께 일해요. <b>JavaScript가 HTML의 부품을 찾아 글자를 고치거나 이름표를 붙이면, CSS는 그 이름표를 보고 모양을 바꿔요.</b> 위의 단추를 누르면 「무겁게 35%」 버튼 하나가 눌릴 때 이 일이 네 걸음으로 일어나는 걸 볼 수 있어요.</p>
       </div>
       <div class="card">
-        <h3>규칙은 화면을 모른다</h3>
-        <p class="def">이 게임의 JavaScript는 둘로 나뉜다. <b>규칙</b>(하루가 흐르면 무엇이 바뀌나)은 화면을 건드리지 않고, <b>화면</b>(render · 그림)은 규칙을 바꾸지 않는다. 그래서 브라우저 콘솔에서 <code>selfTest(60, 5)</code> 를 부르면 화면 없이 마을 다섯을 60년씩 돌려 볼 수 있다.</p>
+        <h3>규칙과 화면을 나눠 둔 까닭</h3>
+        <p class="def">이 게임의 JavaScript는 두 부분으로 나뉘어 있어요. 하나는 <b>규칙</b>(하루가 지나면 무엇이 바뀌나)이고, 하나는 <b>화면</b>(바뀐 것을 그리기)이에요. 규칙은 화면을 건드리지 않아요. 그래서 화면 없이 규칙만 따로 돌려 볼 수 있어요. 브라우저 콘솔(F12 → Console)에서 <code>selfTest(60, 5)</code>를 치면, 마을 다섯 개를 60년씩 순식간에 돌려 보고 숫자가 망가지지 않았는지 알려 줘요.</p>
       </div>
     </div>
   </section>
@@ -242,7 +255,7 @@ frame.addEventListener('load', () => {
         state.speed = 0; state.lastBattle = null; ui.tab = 'lord'; saveState(state); render(state);`);
   gd.addEventListener('scroll', redraw, true);
   gw.addEventListener('resize', redraw);
-  say('설명용 마을(10년째)을 띄웠습니다. 오른쪽에서 하나를 눌러 보세요.');
+  say('설명용 마을(10년째)을 열어 두었어요. 위의 단추를 하나 눌러 보세요.');
 });
 
 // ── 빛내기 ──
@@ -298,39 +311,57 @@ function tabFor(sel) {
 // ── 눌러 보기 목록 ──
 const TRY = {
   html: [
-    { code: '<header class="top">', text: '머리 — 이름 · 날짜 · 빠르기 단추', t: [{ sel: 'header.top', label: '<header> 머리' }] },
-    { code: '<section class="res">', text: '자원 카드 여덟 — 상자 하나 안에 카드 여덟', t: [{ sel: '.res', label: '<section class="res"> 바깥 상자' }, { sel: '.pill', label: '<div class="pill"> 카드', every: false }] },
-    { code: '<main> → #left · #right', text: '큰 상자 둘. 「왼쪽에 놓아라」는 HTML이 아니라 CSS', t: [{ sel: '#left', label: '<div id="left">' }, { sel: '#right', label: '<div id="right">' }] },
-    { code: '<canvas id="scene">', text: '그림판 — 빈 판만 HTML, 그리는 건 JavaScript', t: [{ sel: '#scene', label: '<canvas id="scene">' }] },
-    { code: '#stage > #over > #raid', text: '양파 껍질 — 그림 상자 안의, 얹는 상자 안의, 예고 상자', t: [{ sel: '#stage', label: '① #stage', color: '#6fb4ff' }, { sel: '#over', label: '② #over', color: '#c5a3ff' }, { sel: '#raid', label: '③ #raid', color: '#f0c674' }] },
-    { code: '<div id="ticker"> × 4', text: '소식 네 줄 — 빈 줄 넷을 미리 만들어 둠', t: [{ sel: '#ticker div', label: '빈 줄 넷 (글자는 JS가)', every: false }] },
-    { code: '<nav id="tabs">', text: '탭 단추 여섯', t: [{ sel: '#tabs button', label: '<button> × 6' }] },
-    { code: '<section hidden>', text: '숨겨진 영역 — 탭 내용 여섯 가운데 지금 보이는 하나', t: [{ sel: '#panel .tab-panel:not([hidden])', label: '보이는 탭 (나머지 다섯은 hidden)' }], demo: 'tabs' },
-    { code: 'data-act="…"', text: '단추의 이름표 — 무엇을 할지 「이름」만 적음', t: [{ sel: '#tab-lord [data-act], .speed [data-act]', label: 'data-act 이름표', every: false }], tab: ['lord'] },
+    { code: '<header class="top">', text: '맨 위 머리 칸 — 게임 이름 · 날짜 · 빠르기 버튼', t: [{ sel: 'header.top', label: '<header> 머리 칸' }],
+      say: '맨 위의 머리 칸이에요. HTML에는 <code>&lt;header&gt;</code> 상자 하나가 있고, 그 안에 게임 이름, 날짜, 빠르기 버튼이 들어 있어요.' },
+    { code: '<section class="res">', text: '자원 카드 — 상자 하나 안에 카드 여덟 장', t: [{ sel: '.res', label: '바깥 상자 (section)' }, { sel: '.pill', label: '카드 (div)', every: false }],
+      say: '자원 카드예요. 바깥에 큰 상자(<code>&lt;section class="res"&gt;</code>)가 하나 있고, 그 안에 카드(<code>&lt;div class="pill"&gt;</code>) 여덟 장이 들어 있어요. 상자 안에 상자 — 이게 HTML의 기본 모양이에요.' },
+    { code: '<main> → #left · #right', text: '큰 상자 두 개 — 왼쪽 · 오른쪽 배치는 CSS가', t: [{ sel: '#left', label: '#left 상자' }, { sel: '#right', label: '#right 상자' }],
+      say: '화면의 큰 상자 두 개예요. HTML은 「#left 상자, 그다음 #right 상자」 순서만 적어 둬요. 둘을 왼쪽과 오른쪽에 나란히 놓는 건 CSS가 하는 일이에요.' },
+    { code: '<canvas id="scene">', text: '그림판 — 빈 판은 HTML, 그림은 JavaScript', t: [{ sel: '#scene', label: '<canvas> 그림판' }],
+      say: '마을 그림이 그려지는 판이에요. HTML은 빈 그림판(<code>&lt;canvas&gt;</code>)만 만들어 두고, 하늘 · 구멍 · 집을 그리는 건 JavaScript가 1초에 30번쯤 해요.' },
+    { code: '#stage > #over > #raid', text: '양파 껍질 — 상자 안의 상자 안의 상자', t: [{ sel: '#stage', label: '① 그림 상자 #stage', color: '#6fb4ff' }, { sel: '#over', label: '② 얹는 상자 #over', color: '#c5a3ff' }, { sel: '#raid', label: '③ 예고 상자 #raid', color: '#f0c674' }],
+      say: '양파 껍질을 직접 보세요. ① 그림 전체를 담는 상자 안에 ② 그림 위에 얹는 상자가 있고, 그 안에 ③ 괴물 떼가 올라온다고 알려 주는 예고 상자가 있어요. 세 겹이에요.' },
+    { code: '<div id="ticker"> × 4', text: '소식 네 줄 — 빈 줄 넷을 미리 만들어 둠', t: [{ sel: '#ticker div', label: '빈 줄 (글자는 JavaScript가)', every: false }],
+      say: '소식 네 줄이에요. HTML에는 비어 있는 줄 네 개만 있어요. 그 안의 글자는 JavaScript가 새 소식이 생길 때마다 채워 넣어요.' },
+    { code: '<nav id="tabs">', text: '탭 버튼 여섯 개', t: [{ sel: '#tabs button', label: '탭 버튼' }],
+      say: '오른쪽 위의 탭 버튼 여섯 개예요. HTML에 <code>&lt;button&gt;</code> 여섯 줄이 있어서 버튼이 여섯 개 생겼어요.' },
+    { code: '<section hidden>', text: '숨겨 둔 부분 — 탭 내용 여섯 중 하나만 보임', t: [{ sel: '#panel .tab-panel:not([hidden])', label: '지금 보이는 탭 내용' }], demo: 'tabs' },
+    { code: 'data-act="…"', text: '버튼의 이름표 — 「무엇을 할지」 이름만', t: [{ sel: '#tab-lord [data-act], .speed [data-act]', label: 'data-act 이름표가 붙은 버튼', every: false }], tab: ['lord'],
+      say: '빛나는 버튼에는 모두 <code>data-act</code>라는 이름표가 붙어 있어요. 「이 버튼은 세금 버튼」, 「이 버튼은 빠르기 버튼」처럼 이름만 적은 거예요. 눌렀을 때 실제로 일을 하는 건 JavaScript예요.' },
   ],
   css: [
-    { code: ':root { --gold: … }', text: '색 변수 — 한 곳을 바꾸면 화면의 금색이 모두 바뀐다', demo: 'color' },
-    { code: 'main { display: grid }', text: '두 단 배치 1.6 : 1 — 「한 단으로 바꿔 보기」', demo: 'grid', t: [{ sel: '#left', label: '1.6' }, { sel: '#right', label: '1' }] },
-    { code: '.res { gap: 8px }', text: '사이 띄우기 — 줄무늬가 gap 이 만든 틈', demo: 'gap' },
-    { code: '.pill { border-radius: 8px }', text: '테두리 · 둥근 모서리 · 바탕색', t: [{ sel: '.pill', label: '.pill' }] },
-    { code: '#raid { position: absolute }', text: '그림 위에 얹기 — 예고 상자와 집사의 말', t: [{ sel: '#raid', label: 'position: absolute' }, { sel: '#advice', label: '#advice — 금빛 왼쪽 선' }] },
-    { code: 'button.on', text: '상태에 따른 모양 — 눌린 단추', t: [{ sel: 'button.on', label: '.on' }], tab: ['lord'] },
-    { code: 'button:disabled', text: '누를 수 없는 단추는 흐리게 (opacity: .4)', t: [{ sel: 'button:disabled', label: ':disabled', every: false }] },
-    { code: 'image-rendering: pixelated', text: '그림의 네모를 그대로 키움 — 「부드럽게 해 보기」', demo: 'pixel', t: [{ sel: '#scene', label: 'pixelated' }] },
-    { code: '#ticker div { height: 25px }', text: '높이 못 박기 — 소식이 길어도 아래 칸이 오르내리지 않게', t: [{ sel: '#ticker div', label: 'height: 25px', every: true }] },
-    { code: '@media (max-width: 1000px)', text: '좁은 화면 — 「폭을 줄여 보기」', demo: 'narrow' },
+    { code: ':root { --gold: … }', text: '색에 이름 붙이기 — 한 곳만 바꿔도 전부 바뀜', demo: 'color' },
+    { code: 'main { display: grid }', text: '두 칸 나누기 — 눌러서 「한 줄로」 바꿔 보기', demo: 'grid', t: [{ sel: '#left', label: '1.6 만큼' }, { sel: '#right', label: '1 만큼' }] },
+    { code: '.res { gap: 8px }', text: '사이 띄우기 — 줄무늬가 보이는 틈이 gap', demo: 'gap' },
+    { code: '.pill { border-radius: 8px }', text: '테두리 · 둥근 모서리 · 바탕색', t: [{ sel: '.pill', label: '.pill 규칙이 꾸민 카드' }],
+      say: '<code>.pill { … }</code> 규칙은 「카드(pill)는 → 바탕은 남색, 테두리는 얇게, 모서리는 8px만큼 둥글게」라는 뜻이에요. 그래서 카드 여덟 장이 모두 같은 모양이에요.' },
+    { code: '#raid { position: absolute }', text: '그림 위에 얹기 — 예고 상자와 집사의 말', t: [{ sel: '#raid', label: '그림 위에 얹은 예고 상자' }, { sel: '#advice', label: '그림 아래에 얹은 집사의 말' }],
+      say: '<code>position: absolute</code>는 「이 상자를 다른 것 위에 띄워 얹어라」라는 규칙이에요. 그래서 예고 상자와 집사의 말이 그림 위에 겹쳐 보여요. 덕분에 소식이 길어져도 아래 칸이 밀려 내려가지 않아요.' },
+    { code: 'button.on', text: '눌려 있는 버튼의 모양', t: [{ sel: 'button.on', label: '.on 이 붙은 버튼' }], tab: ['lord'],
+      say: '<code>button.on</code> 규칙은 「on이라는 이름표가 붙은 버튼은 → 남색 바탕, 하늘색 테두리」예요. 지금 골라져 있는 버튼들에 그 이름표가 붙어 있어서 눌린 모양으로 보여요.' },
+    { code: 'button:disabled', text: '누를 수 없는 버튼은 흐리게', t: [{ sel: 'button:disabled', label: '누를 수 없는 버튼', every: false }],
+      say: '<code>button:disabled</code> 규칙은 「누를 수 없는 버튼은 → 흐리게(투명도 40%)」예요. 돈이 모자라서 누를 수 없는 버튼이 흐리게 보이는 까닭이에요.' },
+    { code: 'image-rendering: pixelated', text: '그림을 네모 점이 보이게 키우기', demo: 'pixel', t: [{ sel: '#scene', label: 'pixelated' }] },
+    { code: '#ticker div { height: 25px }', text: '높이 고정 — 아래 칸이 움직이지 않게', t: [{ sel: '#ticker div', label: '높이 25px로 고정', every: true }],
+      say: '소식 한 줄의 높이를 25px로 못 박아 둔 규칙이에요. 소식 글이 길어져도 줄 높이가 그대로라서, 그 아래에 있는 버튼들이 위아래로 움직이지 않아요.' },
+    { code: '@media (max-width: 1000px)', text: '좁은 화면 규칙 — 눌러서 「폭 줄여 보기」', demo: 'narrow' },
   ],
   js: [
-    { code: 'render(state)', text: 'JavaScript가 매번 채워 넣는 글자들', t: [{ sel: '#date', label: '#date' }, { sel: '.pill .v', label: '값', every: false }, { sel: '#ticker div', label: '소식', every: false }] },
-    { code: 'stepDay(state)', text: '하루 흘려 보기 — 규칙이 돌고, 화면이 다시 그려진다', demo: 'day' },
-    { code: 'drawScene(ctx, state)', text: '그림판에 그리기 — 초당 서른 번쯤', t: [{ sel: '#scene', label: 'drawScene — 하늘 · 구멍 · 시설 · 사람' }] },
-    { code: 'todoList(state)', text: '「지금 할 일」 — 상태를 읽어 줄 셋을 고름', t: [{ sel: '#todo', label: 'todoList → renderLord' }], tab: ['lord'] },
-    { code: 'renderAdv(state)', text: '사람 카드 — 명단을 매번 새로 만듦', t: [{ sel: '#adv-body .p', label: '카드 (JS가 만든 HTML)', every: false }], tab: ['adv', 'roster'] },
-    { code: 'wave(state) → startScene', text: '범람 불러 보기 — 싸움 장면 → 보고 창', demo: 'flood' },
-    { code: 'saveState(state)', text: '저장 — 브라우저의 localStorage 에 JSON 으로 (화면에는 안 보임)', t: [] },
+    { code: 'render(state)', text: 'JavaScript가 계속 고쳐 쓰는 글자들', t: [{ sel: '#date', label: '날짜' }, { sel: '.pill .v', label: '숫자', every: false }, { sel: '#ticker div', label: '소식', every: false }],
+      say: '빛나는 글자들은 HTML 파일에는 비어 있어요. JavaScript의 <code>render</code>라는 함수가 게임의 기억(상태)을 읽어서, 날짜와 숫자와 소식을 계속 새로 써 넣어요.' },
+    { code: 'stepDay(state)', text: '하루 넘겨 보기 — 숫자가 바뀌는 걸 보세요', demo: 'day' },
+    { code: 'drawScene(…)', text: '그림판에 마을 그리기 — 1초에 30번쯤', t: [{ sel: '#scene', label: 'drawScene 이 그리는 그림' }],
+      say: '<code>drawScene</code> 함수가 1초에 30번쯤 그림판에 하늘, 산, 구멍, 집, 사람을 다시 그려요. 그래서 눈이 내리고 사람이 움직이는 것처럼 보여요.' },
+    { code: 'todoList(state)', text: '「지금 할 일」 고르기', t: [{ sel: '#todo', label: '지금 할 일 세 줄' }], tab: ['lord'],
+      say: '<code>todoList</code> 함수가 마을 상황을 살펴보고, 영주가 지금 해야 할 일을 골라 세 줄로 보여 줘요. 상황이 바뀌면 줄도 바뀌어요.' },
+    { code: 'renderAdv(state)', text: '모험가 카드 — 명단을 새로 만들기', t: [{ sel: '#adv-body .p', label: 'JavaScript가 만든 카드', every: false }], tab: ['adv', 'roster'],
+      say: '모험가 카드는 HTML 파일에 없어요. 모험가가 오고 갈 때마다 JavaScript가 카드를 새로 만들어 붙여요. JavaScript는 HTML 부품을 직접 만들 수도 있거든요.' },
+    { code: 'wave → startScene', text: '괴물 떼 불러 보기 — 싸우는 장면 → 결과 창', demo: 'flood' },
+    { code: 'saveState(state)', text: '저장 — 화면에는 안 보이는 일', t: [],
+      say: '<code>saveState</code>는 게임의 기억(상태)을 글자로 바꿔 브라우저 안에 적어 둬요. 화면에는 보이지 않지만, 창을 닫았다 열어도 게임이 이어지는 건 이 덕분이에요.' },
   ],
   all: [
-    { code: '① HTML', text: '단추가 「있다」 — <button data-act="tax" data-arg="35">', demo: 'tax' },
+    { code: '「무겁게 35%」 버튼 하나', text: '세 파일이 차례로 일하는 네 걸음', demo: 'tax' },
   ],
 };
 
@@ -381,7 +412,7 @@ function runItem(it, k) {
   else if (k !== 'all' && it.demo !== 'flood' && it.demo !== 'day') { /* 지금 탭 그대로 */ }
   if (it.demo && DEMO[it.demo]) { DEMO[it.demo](it); return; }
   const n = light((it.t || []).map(t => ({ ...t, color: t.color || COLOR[k] })));
-  say('<b>' + esc(it.code) + '</b> — ' + esc(it.text) + (it.t && it.t.length && !n ? ' <span style="color:var(--red)">(지금 화면에 보이지 않습니다)</span>' : ''));
+  say((it.say || '<b>' + esc(it.code) + '</b> — ' + esc(it.text)) + (it.t && it.t.length && !n ? ' <span style="color:var(--red)">(지금 게임 화면에는 안 보이는 부분이에요)</span>' : ''));
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
@@ -399,58 +430,58 @@ const STRIPE = 'repeating-linear-gradient(45deg, rgba(240,198,116,.75) 0 5px, tr
 const DEMO = {
   tabs() {
     const tabs = ['lord', 'adv', 'pit', 'army', 'castle', 'log'];
-    say('<b>숨겨진 영역</b> — 탭 내용 여섯은 모두 HTML에 미리 만들어져 있고, 지금 하나만 보입니다. 차례로 열어 봅니다.');
-    tabs.forEach((t, i) => later(i * 900, () => { openTab(t); light([{ sel: '#panel .tab-panel:not([hidden])', label: '#tab-' + t + ' 보임', color: COLOR.html }]); }));
+    say('<b>숨겨 둔 부분</b> — 탭 여섯 개의 내용은 처음부터 HTML 안에 모두 만들어져 있어요. 다만 지금 고른 탭 하나만 보이고, 나머지는 <code>hidden</code>으로 숨겨져 있죠. 하나씩 열어 볼게요.');
+    tabs.forEach((t, i) => later(i * 900, () => { openTab(t); light([{ sel: '#panel .tab-panel:not([hidden])', label: '#tab-' + t + ' 를 보이게', color: COLOR.html }]); }));
     later(tabs.length * 900, () => { openTab('lord'); light([{ sel: '#tab-lord', label: '다시 영주', color: COLOR.html }]); });
   },
   color() {
     gd.documentElement.style.setProperty('--gold', '#6ee7ff');
-    light([{ sel: 'header .date, .card.gold-edge, #advice', label: '--gold 를 바꾸면', color: '#6ee7ff' }]);
-    say('<b>:root { --gold }</b> — 금색 변수 하나를 하늘색으로 바꿨습니다. 날짜 · 금테 · 집사의 말이 한꺼번에 바뀝니다. 3초 뒤 되돌립니다.');
+    light([{ sel: 'header .date, .card.gold-edge, #advice', label: '금색 → 하늘색', color: '#6ee7ff' }]);
+    say('<b>:root { --gold }</b> — CSS에는 색에 이름을 붙여 두는 곳이 있어요. 「금색」이라는 이름의 색 하나를 하늘색으로 바꿔 봤어요. 날짜, 금테, 집사의 말이 한꺼번에 바뀌었죠? 3초 뒤에 되돌려요.');
     later(3000, () => { gd.documentElement.style.removeProperty('--gold'); redraw(); });
   },
   grid(it) {
     gridOff = !gridOff;
     gd.querySelector('main').style.gridTemplateColumns = gridOff ? '1fr' : '';
-    later(60, () => light(gridOff ? [{ sel: '#left', label: '#left (위)' }, { sel: '#right', label: '#right (아래로 내려감)' }] : it.t.map(t => ({ ...t, color: COLOR.css }))));
-    say(gridOff ? '<b>main { grid-template-columns: 1fr }</b> — CSS 한 줄만 바꿨는데 오른쪽 상자가 아래로 내려갔습니다. <b>HTML은 한 글자도 바뀌지 않았습니다.</b> 다시 누르면 되돌립니다.'
-      : '<b>main { grid-template-columns: 1.6fr 1fr }</b> — 원래대로 두 단. 「어디에 놓을지」는 CSS가 정합니다.');
+    later(60, () => light(gridOff ? [{ sel: '#left', label: '#left (위로)' }, { sel: '#right', label: '#right (아래로 내려감)' }] : it.t.map(t => ({ ...t, color: COLOR.css }))));
+    say(gridOff ? '<b>main { grid-template-columns: 1fr }</b> — CSS 한 줄만 바꿨더니 오른쪽 상자가 아래로 내려갔어요. <b>HTML은 한 글자도 안 바꿨어요.</b> 「어디에 놓을지」는 CSS가 정한다는 증거예요. 한 번 더 누르면 되돌려요.'
+      : '<b>main { grid-template-columns: 1.6fr 1fr }</b> — 화면을 왼쪽 1.6, 오른쪽 1의 비율로 두 칸으로 나누는 규칙이에요. 한 번 더 누르면 이 규칙을 「한 줄로」 바꿔 볼게요.');
   },
   gap() {
     for (const s of ['.res', '.speed', 'main']) { const el = gd.querySelector(s); if (el) { el.style.backgroundImage = STRIPE; el.dataset.xpGap = '1'; } }
     light([{ sel: '.res', label: 'gap: 8px — 줄무늬가 보이는 틈', color: COLOR.css }]);
-    say('<b>gap</b> — 상자에 줄무늬를 깔았습니다. 카드가 덮지 않은 <b>틈</b>이 gap 입니다. 자원 카드 사이 · 빠르기 단추 사이 · 두 단 사이를 보세요. HTML에는 「틈」이 없습니다.');
+    say('<b>gap</b> — 상자 바닥에 줄무늬를 깔아 봤어요. 카드가 덮지 않아서 줄무늬가 보이는 <b>틈</b>, 그게 gap이에요. 자원 카드 사이, 빠르기 버튼 사이, 두 칸 사이를 보세요. HTML에는 이런 틈이 없어요. 틈은 CSS가 만들어요.');
   },
   pixel(it) {
     pixelOff = !pixelOff;
     gd.getElementById('scene').style.imageRendering = pixelOff ? 'auto' : '';
     light(it.t.map(t => ({ ...t, label: pixelOff ? 'image-rendering: auto (부드럽게)' : 'pixelated (네모 그대로)', color: COLOR.css })));
-    say(pixelOff ? '<b>image-rendering: auto</b> — 같은 그림인데 키울 때 번지게 했습니다. 다시 누르면 네모로.' : '<b>image-rendering: pixelated</b> — 480 × 270 그림을 네모가 보이게 키웁니다.');
+    say(pixelOff ? '<b>image-rendering: auto</b> — 같은 그림인데, 크게 키울 때 번지게 해 봤어요. 한 번 더 누르면 네모 점으로 돌아가요.' : '<b>image-rendering: pixelated</b> — 작은 그림(480 × 270)을 크게 키울 때, 네모 점이 그대로 보이게 하는 규칙이에요. 옛날 게임 느낌이 나죠? 한 번 더 누르면 부드럽게 바꿔 볼게요.');
   },
   narrow() {
     narrow = !narrow; fit();
-    later(80, () => light(narrow ? [{ sel: '.res', label: '카드가 줄을 바꿈' }, { sel: '#right', label: '탭이 아래로' }] : []));
-    say(narrow ? '<b>@media (max-width: 1000px)</b> — 게임의 폭을 420px로 줄였습니다. 같은 HTML이 CSS 규칙에 따라 한 단으로 쌓입니다. 다시 누르면 되돌립니다.'
-      : '원래 폭으로 되돌렸습니다.');
+    later(80, () => light(narrow ? [{ sel: '.res', label: '카드가 두 줄로' }, { sel: '#right', label: '탭이 아래로' }] : []));
+    say(narrow ? '<b>@media (max-width: 1000px)</b> — 게임 화면의 폭을 420px로 좁혀 봤어요. HTML은 같은데, CSS의 「좁은 화면 규칙」이 켜져서 한 줄로 쌓였어요. 한 번 더 누르면 되돌려요.'
+      : '원래 폭으로 되돌렸어요.');
   },
   day() {
     game('for (let i = 0; i < 12; i++) stepDay(state); saveState(state); render(state);');
-    light([{ sel: '#date', label: '날짜', color: COLOR.js }, { sel: '.res', label: '숫자들이 바뀜', color: COLOR.js }, { sel: '#ticker', label: '새 소식', color: COLOR.js }]);
-    say('<b>stepDay(state)</b> 를 열두 번 불렀습니다 (한 계절). 규칙 함수가 상태를 바꾸고, <b>render(state)</b> 가 HTML의 칸에 새 글자를 넣었습니다. 다시 누르면 또 한 계절.');
+    light([{ sel: '#date', label: '날짜', color: COLOR.js }, { sel: '.res', label: '숫자가 바뀜', color: COLOR.js }, { sel: '#ticker', label: '새 소식', color: COLOR.js }]);
+    say('<b>stepDay(state)</b> — 하루를 넘기는 규칙을 열두 번 불렀어요(게임 속 한 계절). 규칙이 게임의 숫자를 바꾸고, <b>render</b>가 그 숫자를 HTML 칸에 다시 써 넣었어요. 날짜와 숫자, 소식이 바뀐 걸 보세요. 또 누르면 한 계절이 더 지나요.');
   },
   flood() {
     openTab('lord');
     game('state.wave.day = state.day + 1; state.speed = 3; render(state);');
-    say('<b>범람</b> — 범람 날을 내일로 당기고 3배로 흘렸습니다. 잠시 뒤 싸움 장면이 그림 위에 뜹니다.');
+    say('<b>괴물 떼(범람)</b> — 게임에서는 해마다 구멍 밑에서 괴물 떼가 올라와요. 그날을 내일로 당기고 시간을 3배로 흘려 봤어요. 잠시 뒤 그림 위에서 마을 사람들이 괴물 떼를 막는 장면이 나와요.');
     const poll = () => {
-      if (game('!!ui.scene')) { light([{ sel: '#fight', label: '#fight — JS가 띄운 싸움 머리띠', color: COLOR.js }, { sel: '#scene', label: 'drawBattle', color: COLOR.js }]); say('<b>startScene · drawBattle · fightHud</b> — 숨겨 둔 HTML(#fight)을 JS가 보이게 하고, 그림판에 싸움을 그립니다.'); return later(250, poll2); }
+      if (game('!!ui.scene')) { light([{ sel: '#fight', label: '#fight — JavaScript가 꺼내 보인 칸', color: COLOR.js }, { sel: '#scene', label: 'drawBattle', color: COLOR.js }]); say('<b>괴물 떼를 막는 장면</b> — HTML에 숨겨 두었던 위쪽 띠(#fight)를 JavaScript가 꺼내 보여 주고, 그림판에는 괴물 떼와 깃발을 그려요.'); return later(250, poll2); }
       later(150, poll);
     };
     const poll2 = () => {
       if (gd.getElementById('battle') && !gd.getElementById('battle').hidden) {
         game('state.speed = 0; render(state);');
-        light([{ sel: '#battle .box', label: '#battle — 숨겨 둔 창을 JS가 엶', color: COLOR.js }]);
-        say('<b>openBattle</b> — HTML에 숨겨 둔 보고 창에 JS가 글자를 채우고 엽니다. 5초 뒤 저절로 닫힙니다 (그것도 JS).');
+        light([{ sel: '#battle .box', label: '#battle — 숨겨 둔 결과 창', color: COLOR.js }]);
+        say('<b>결과 창</b> — 이것도 HTML에 미리 숨겨 두었던 창이에요. JavaScript가 「막아냈다」 같은 결과 글자를 채워 넣고 창을 열어요. 5초가 지나면 JavaScript가 다시 닫아요.');
         return;
       }
       if (game('!!ui.scene')) redraw();
@@ -462,20 +493,20 @@ const DEMO = {
     openTab('lord');
     game('setTax(state, 20); render(state);');
     const btn = '#tab-lord [data-act="tax"][data-arg="35"]';
-    say('<b>① HTML</b> — 단추가 「있다」. <code>&lt;button data-act="tax" data-arg="35"&gt;무겁게 35%&lt;/button&gt;</code> 이름표만 있고 동작은 없습니다.');
-    light([{ sel: btn, label: '① HTML: <button data-act="tax">', color: COLOR.html }]);
+    say('<b>① HTML</b> — 먼저 버튼이 「있어야」 해요. HTML에 <code>&lt;button data-act="tax" data-arg="35"&gt;무겁게 35%&lt;/button&gt;</code> 라고 적혀 있어요. data-act는 「이 버튼은 세금(tax) 버튼이에요」라는 이름표일 뿐이라, 이 줄만으로는 아무 일도 일어나지 않아요.');
+    light([{ sel: btn, label: '① HTML: 버튼이 있다', color: COLOR.html }]);
     later(2600, () => {
       const b = gd.querySelector(btn); if (b) b.click();
-      light([{ sel: btn, label: '② JS: 클릭 → ACTS.tax → setTax(state, 35)', color: COLOR.js }, { sel: '#r-stone-d', label: '② JS: render 가 글자를 고침', color: COLOR.js }]);
-      say('<b>② JavaScript</b> — 클릭을 듣고 <code>data-act</code> 이름표로 <code>ACTS.tax</code> 를 찾아 <code>setTax(state, 35)</code>. 상태가 바뀌고 <code>render</code> 가 「세금 35%」라고 고쳐 씁니다.');
+      light([{ sel: btn, label: '② JavaScript: 세율을 35로', color: COLOR.js }, { sel: '#r-stone-d', label: '② JavaScript: 글자를 고쳐 씀', color: COLOR.js }]);
+      say('<b>② JavaScript</b> — 버튼이 눌리면 JavaScript가 이름표(tax)를 보고 「세금을 정하는」 함수 <code>setTax</code>를 불러요. 게임의 기억(상태) 속 세율이 35로 바뀌고, 위쪽 카드의 「세금 35%」 글자도 JavaScript가 고쳐 써요.');
     });
     later(5600, () => {
-      light([{ sel: btn, label: '③ CSS: .on 꼬리표 → 눌린 모양', color: COLOR.css }]);
-      say('<b>③ CSS</b> — JS가 단추에 <code>on</code> 꼬리표를 붙이자, <code>button.on { background:#27405c; border-color:var(--frost) }</code> 규칙이 눌린 모양을 입힙니다.');
+      light([{ sel: btn, label: '③ CSS: on 이름표 → 눌린 모양', color: COLOR.css }]);
+      say('<b>③ CSS</b> — JavaScript가 그 버튼에 <code>on</code>이라는 이름표를 붙였어요. CSS에는 「on이 붙은 버튼은 → 남색 바탕에 하늘색 테두리」라는 규칙(<code>button.on</code>)이 있어서, 버튼이 눌린 모양으로 바뀌었어요.');
     });
     later(8600, () => {
-      light([{ sel: '#ticker div:first-child', label: '④ JS: 소식 한 줄 · 저장', color: COLOR.js }]);
-      say('<b>④ 다시 JavaScript</b> — 소식에 「세율을 35%로 정했다」를 남기고 <code>saveState</code> 로 저장. 이 네 걸음이 모든 단추에서 똑같이 일어납니다.');
+      light([{ sel: '#ticker div:first-child', label: '④ JavaScript: 소식 한 줄 · 저장', color: COLOR.js }]);
+      say('<b>④ 다시 JavaScript</b> — 마지막으로 소식 줄에 「세율을 35%로 정했다」를 남기고, 브라우저에 저장해요. 게임 속 모든 버튼이 이렇게 네 걸음으로 움직여요.');
     });
   },
 };
@@ -516,8 +547,8 @@ function cssMap(lines) {
     const open = (ln.match(/{/g) || []).length, close = (ln.match(/}/g) || []).length;
     if (open) {
       const head = ln.split('{')[0].trim();
-      if (head.startsWith('@media')) { inMedia = true; out[i] = { note: '좁은 화면 규칙 — CSS 칸의 「폭을 줄여 보기」로 보세요', cls: 'sel' }; }
-      else if (head.startsWith('@keyframes')) { inKey = true; out[i] = { sel: '#raid', note: '움직임(깜빡임) 규칙 — 범람이 가깝고 위험할 때 예고 상자에', cls: 'sel' }; }
+      if (head.startsWith('@media')) { inMedia = true; out[i] = { note: '좁은 화면 규칙이에요 — CSS 탭의 「좁은 화면 규칙」 단추로 직접 보세요', cls: 'sel' }; }
+      else if (head.startsWith('@keyframes')) { inKey = true; out[i] = { sel: '#raid', note: '깜빡이는 움직임 규칙이에요 — 괴물 떼가 가깝고 위험할 때 예고 상자가 깜빡여요', cls: 'sel' }; }
       else if (inKey && /^\d|^from|^to/.test(head)) { out[i] = { sel: '#raid' }; }
       else if (head) { cur = head; out[i] = { sel: head, cls: 'sel' }; }
     } else if (cur && depth > (inMedia ? 1 : 0)) out[i] = { sel: cur };
@@ -530,7 +561,7 @@ function cssMap(lines) {
 // HTML: id · class · 태그로 짚을 곳
 function htmlMap(lines) {
   return lines.map(ln => {
-    if (/<(link|scr[i]pt)\b/.test(ln)) return { note: 'index.html 이 나머지 두 파일을 부르는 줄', cls: 'tag' };
+    if (/<(link|scr[i]pt)\b/.test(ln)) return { note: 'index.html이 나머지 두 파일을 불러오는 줄이에요', cls: 'tag' };
     const id = ln.match(/id="([^"]+)"/);
     if (id) return { sel: '#' + id[1], cls: 'tag' };
     const tag = ln.match(/<([a-z0-9]+)[^>]*class="([^"]+)"/);
@@ -559,9 +590,9 @@ function jsMap(lines) {
     else if (/^(const|let) /.test(ln)) cur = null;     // 맨 위의 다른 값은 함수에 묶지 않는다
     const a = JS_AREA[cur];
     const head = !!f;
-    if (cur === 'CFG') return { note: '숫자표 CFG — 화면이 아니라 규칙의 숫자', cls: f ? 'fn' : '' };
-    if (a) return { sel: a.sel, tab: a.tab, note: cur + ' — 이 함수가 그리는 곳', cls: head ? 'fn' : '' };
-    if (cur) return { note: cur + ' — 규칙 · 명령 함수는 화면을 모릅니다 (상태만 바꿈)', cls: head ? 'fn' : '' };
+    if (cur === 'CFG') return { note: '숫자표 CFG — 화면이 아니라 게임 규칙에 쓰이는 숫자들이에요', cls: f ? 'fn' : '' };
+    if (a) return { sel: a.sel, tab: a.tab, note: cur + ' — 이 함수가 그리는 곳이에요', cls: head ? 'fn' : '' };
+    if (cur) return { note: cur + ' — 이 함수는 화면을 직접 건드리지 않아요. 게임의 기억(상태)만 바꿔요', cls: head ? 'fn' : '' };
     return null;
   });
 }
@@ -573,7 +604,7 @@ function pickLine(ln) {
   undoDemos();
   const file = ln.dataset.file, sel = ln.dataset.sel, note = ln.dataset.note;
   const code = '<code>' + esc(ln.textContent.trim().slice(0, 90)) + '</code>';
-  if (!sel) { clearBoxes(); lastTargets = []; say(code + (note ? ' — ' + esc(note) : ' — 이 줄은 화면의 어느 칸을 짚지 않습니다.')); return; }
+  if (!sel) { clearBoxes(); lastTargets = []; say(code + (note ? ' — ' + esc(note) : ' — 이 줄은 화면의 어느 부분을 가리키지 않아요.')); return; }
   // 그 칸이 보이는 탭을 연다
   if (file === 'script.js') {
     const f = Object.entries(JS_AREA).find(([, v]) => v.sel === sel);
@@ -587,8 +618,8 @@ function pickLine(ln) {
     .map(p => p === '*' || p === 'html' ? 'body' : p).join(', ') || 'body';
   const color = file === 'styles.css' ? COLOR.css : file === 'index.html' ? COLOR.html : COLOR.js;
   const n = light([{ sel: clean, label: sel.length > 40 ? sel.slice(0, 40) + '…' : sel, color }]);
-  say(code + ' — ' + (note ? esc(note) + ' · ' : '') + (n ? '빛나는 곳이 이 줄이 ' + (file === 'styles.css' ? '꾸미는' : file === 'index.html' ? '만드는' : '그리는') + ' 칸입니다 (' + n + '곳).'
-    : '<span style="color:var(--red)">지금 화면에 보이지 않는 칸입니다</span> (다른 탭 · 싸움 · 창에서 보임).'));
+  say(code + ' — ' + (note ? esc(note) + ' · ' : '') + (n ? '빛나는 곳이 바로 이 줄이 ' + (file === 'styles.css' ? '꾸미는' : file === 'index.html' ? '만드는' : '그리는') + ' 부분이에요 (' + n + '곳).'
+    : '<span style="color:var(--red)">지금 게임 화면에는 안 보이는 부분이에요</span> (다른 탭이나, 괴물 떼를 막을 때 뜨는 창에 있어요).'));
 }
 document.addEventListener('click', e => { const ln = e.target.closest('.codeview .ln'); if (ln && !String(getSelection())) pickLine(ln); });
 document.addEventListener('mouseup', () => {
