@@ -8,6 +8,7 @@
 
 - **브라우저에서 바로**: https://hgsyyjh123.github.io/test-world-jh/
 - **내 PC에서**: 파일을 내려받아 `index.html` 을 더블클릭합니다. 설치할 것도, 지을 것도 없습니다.
+- **코드 공부용 설명 페이지**: https://hgsyyjh123.github.io/test-world-jh/explain.html — 설명이나 코드 한 줄을 누르면 게임 화면에서 그 부분이 빛납니다 (HTML · CSS · JavaScript가 각각 어디를 맡는지). 액자 속 게임은 진짜 판과 따로 저장됩니다.
 
 저장은 그 브라우저에 자동으로 남습니다. 띄어쓰기 = 멈춤 · 1 2 3 4 5 = 빠르기.
 

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>북부대공으로 배우는 HTML · CSS · JavaScript</title>
+<!--
+  설명 페이지. 게임(index.html)을 액자(iframe)에 띄우고, 오른쪽 설명을 누르면
+  게임 화면에서 그 부분이 빛나게 합니다. 게임과 같은 주소에 있어야 액자 안을 짚을 수 있습니다.
+  액자 속 게임은 진짜 판과 따로 저장됩니다 (index.html?demo).
+-->
+<style>
+:root {
+  --bg: #0e121a; --panel: #161c28; --panel2: #1d2535; --line: #2b364a; --ink: #e8eef6; --dim: #93a1b6;
+  --frost: #8fd3ff; --gold: #f0c674; --red: #ff7b6b; --green: #8fd694; --violet: #c5a3ff;
+  --c-html: #6fb4ff; --c-css: #f0c674; --c-js: #8fd694;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  --sans: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --mono: "D2Coding", "Consolas", "Menlo", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55; }
+button { font: inherit; font-size: 13px; color: var(--ink); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button:hover { border-color: var(--frost); }
+button:focus-visible { outline: 2px solid var(--frost); outline-offset: 2px; }
+button.on { background: #27405c; border-color: var(--frost); color: #fff; }
+a { color: var(--frost); }
+header.top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 14px 6px; }
+header.top h1 { font-family: var(--serif); font-size: 20px; margin: 0; }
+header.top .dim { color: var(--dim); font-size: 13px; }
+header.top a { margin-left: auto; font-size: 13px; }
+
+.xp { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr); gap: 12px; padding: 0 14px 18px; align-items: start; }
+.stagewrap { position: sticky; top: 8px; }
+.frame-box { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #000; }
+.frame-box iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: var(--bg); }
+#now { margin: 8px 0 0; min-height: 3.2em; padding: 8px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; }
+#now b { color: var(--gold); }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--dim); margin-top: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
+.notes { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.notes nav { display: flex; border-bottom: 1px solid var(--line); }
+.notes nav button { flex: 1; border: 0; border-radius: 0; background: none; color: var(--dim); padding: 9px 4px; font-size: 14px; border-bottom: 2px solid transparent; }
+.notes nav button[aria-selected="true"] { color: #fff; }
+.notes nav button[data-k="html"][aria-selected="true"] { border-bottom-color: var(--c-html); }
+.notes nav button[data-k="css"][aria-selected="true"] { border-bottom-color: var(--c-css); }
+.notes nav button[data-k="js"][aria-selected="true"] { border-bottom-color: var(--c-js); }
+.notes nav button[data-k="all"][aria-selected="true"] { border-bottom-color: var(--violet); }
+.pane { padding: 10px 12px; }
+.pane[hidden] { display: none; }
+.card { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.card h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 16px; }
+.card h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 14px; color: var(--frost); }
+.def { font-size: 14px; }
+.def b { color: #fff; }
+.k-html h2 { color: var(--c-html); } .k-css h2 { color: var(--c-css); } .k-js h2 { color: var(--c-js); } .k-all h2 { color: var(--violet); }
+.like { color: var(--dim); font-size: 13px; margin: 6px 0 0; }
+.fix { margin: 0; padding-left: 18px; font-size: 13px; }
+.fix li { margin: 3px 0; }
+.fix .no { color: var(--red); } .fix .yes { color: var(--green); }
+
+/* 눌러 보는 줄 */
+.try { list-style: none; margin: 0; padding: 0; }
+.try li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+.try li:hover { border-color: var(--line); background: rgba(255, 255, 255, 0.03); }
+.try li.on { border-color: var(--gold); background: rgba(240, 198, 116, 0.08); }
+.try code { font-family: var(--mono); font-size: 12px; color: var(--gold); white-space: nowrap; }
+.try small { display: block; color: var(--dim); font-size: 12px; }
+.try .demo { color: var(--green); font-size: 12px; }
+
+/* 접힌 코드 — 펼치면 그 안에서만 스크롤 */
+details.code { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; background: #0b0f16; }
+details.code summary { cursor: pointer; padding: 8px 10px; font-size: 13px; color: var(--frost); list-style: none; }
+details.code summary::-webkit-details-marker { display: none; }
+details.code summary::before { content: "▸ "; }
+details.code[open] summary::before { content: "▾ "; }
+details.code summary small { color: var(--dim); margin-left: 6px; }
+.codeview { max-height: 380px; overflow: auto; margin: 0; padding: 4px 0 8px; font-family: var(--mono); font-size: 12px; line-height: 1.5; border-top: 1px solid var(--line); }
+.codeview .ln { display: block; white-space: pre; padding: 0 10px 0 0; cursor: pointer; }
+.codeview .ln:hover { background: rgba(143, 211, 255, 0.08); }
+.codeview .ln.on { background: rgba(240, 198, 116, 0.16); }
+.codeview .ln::before { content: attr(data-n); display: inline-block; width: 4.2em; padding-right: 10px; text-align: right; color: #4b5870; }
+.codeview .cm { color: #6f7f96; }
+.codeview .sel { color: var(--gold); }
+.codeview .tag { color: var(--c-html); }
+.codeview .fn { color: var(--c-js); }
+.hint { color: var(--dim); font-size: 12px; margin: 4px 0 0; }
+
+@media (max-width: 1000px) {
+  .xp { grid-template-columns: 1fr; }
+  .stagewrap { position: static; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>북부대공으로 배우는 HTML · CSS · JavaScript</h1>
+  <span class="dim">설명이나 코드 한 줄을 누르면, 게임 화면에서 그 부분이 빛납니다</span>
+  <a href="index.html" target="_blank" rel="noopener">게임만 열기 ↗</a>
+</header>
+
+<div class="xp">
+  <section class="stagewrap" aria-label="게임 화면">
+    <div class="frame-box" id="frameBox"><iframe id="game" src="index.html?demo" title="북부대공 게임 화면"></iframe></div>
+    <p id="now">설명을 누르면 여기에 무엇을 짚었는지 나옵니다. 게임은 진짜 판과 따로 저장되니 마음껏 눌러 보셔도 됩니다.</p>
+    <div class="legend"><span><i style="background:var(--c-html)"></i>HTML — 무엇이 있나</span><span><i style="background:var(--c-css)"></i>CSS — 어떻게 보이나</span><span><i style="background:var(--c-js)"></i>JavaScript — 무엇이 바뀌나</span></div>
+  </section>
+
+  <section class="notes" aria-label="설명">
+    <nav role="tablist">
+      <button type="button" role="tab" data-k="html" aria-selected="true">HTML</button>
+      <button type="button" role="tab" data-k="css">CSS</button>
+      <button type="button" role="tab" data-k="js">JavaScript</button>
+      <button type="button" role="tab" data-k="all">세 파일이 만나는 곳</button>
+    </nav>
+
+    <!-- HTML -->
+    <div class="pane" id="pane-html">
+      <div class="card k-html">
+        <h2>HTML — 구조: 화면에 「무엇이」 있는가</h2>
+        <p class="def">버튼 · 글자 · 그림판 · 탭 · 창 같은 <b>요소를 직접 만들고</b>, 어느 상자 안에 무엇이 들어가는지 <b>양파 껍질처럼 겹겹이</b>(부모 · 자식) 담는다. 눌렀을 때 펼쳐질 <b>숨겨진 영역</b>(다른 탭의 내용, 싸움 보고 창)도 미리 만들어 두고 감춰 둔다. 화면의 <b>글자 내용</b>과 <b>순서</b>도 HTML의 몫.</p>
+        <p class="like">비유 — 집의 <b>방과 가구 목록</b>. 「거실 안에 소파, 소파 옆에 탁자」까지. 벽지 색과 가구 사이 간격은 CSS, 전등을 켜는 일은 JavaScript.</p>
+      </div>
+      <div class="card">
+        <h3>헷갈리기 쉬운 곳</h3>
+        <ul class="fix">
+          <li><span class="no">✗</span> 버튼 사이를 얼마나 띄울지(GAP), 화면 왼쪽 · 오른쪽 · 몇 단에 놓을지 → <span class="yes">CSS가 정한다.</span> HTML은 「왼쪽 상자 · 오른쪽 상자가 이 순서로 있다」까지만. (CSS 칸의 「한 단으로 바꿔 보기」를 눌러 보세요 — HTML은 그대로인데 배치가 바뀝니다)</li>
+          <li><span class="no">✗</span> 이미 만들어진 위젯을 배치한다 → <span class="yes">HTML이 단추 · 칸 자체를 만든다.</span> (<code>&lt;button&gt;</code> 한 줄이 단추 하나)</li>
+          <li><span class="yes">✓</span> 작동하는 버튼의 영역이 아니다 — 맞습니다. 누르면 무엇을 할지는 JavaScript. 이 게임의 단추에는 <code>data-act="tax"</code> 같은 <b>이름표</b>만 붙어 있습니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>눌러 보기 — 게임 화면의 구조</h3>
+        <ul class="try" id="try-html"></ul>
+        <details class="code" data-file="index.html"><summary>index.html 전문 <small>펼치면 이 안에서 스크롤 · 줄을 누르면 그 칸이 빛남</small></summary><pre class="codeview" id="code-html"></pre></details>
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <div class="pane" id="pane-css" hidden>
+      <div class="card k-css">
+        <h2>CSS — 표현: 「어떻게」 보이는가</h2>
+        <p class="def">HTML이 만든 요소에 <b>「이런 요소는(선택자) 이렇게 보여라(속성)」</b>라는 규칙을 붙인다. 색 · 글꼴 · 크기 · 테두리뿐 아니라 <b>배치도 CSS의 몫</b> — 두 단으로 나누기(<code>grid</code>), 나란히 놓기(<code>flex</code>), 사이 띄우기(<code>gap</code> · <code>margin</code> · <code>padding</code>), 그림 위에 얹기(<code>position</code>), 좁은 화면에서 한 단으로(<code>@media</code>). 마우스를 올렸을 때 · 눌린 상태 · 누를 수 없을 때처럼 <b>상태에 따른 모양</b>도 미리 정해 둔다. 최종 디자인을 담당한다.</p>
+        <p class="like">비유 — 한컴의 <b>서식</b>: 다단 나누기 · 문단 간격 · 글꼴 · 색 · 테두리. 내용(HTML)은 그대로 두고 모양만 바꾼다.</p>
+      </div>
+      <div class="card">
+        <h3>헷갈리기 쉬운 곳</h3>
+        <ul class="fix">
+          <li><span class="no">✗</span> 버튼의 이미지를 담는 틀 → <span class="yes">모양의 「규칙」 모음이다.</span> 그림을 담지 않고, 「금색 테두리 · 둥근 모서리 · 12px 띄움」 같은 규칙을 적는다.</li>
+          <li><span class="no">✗</span> 백엔드보다 프론트엔드 → <span class="yes">HTML · CSS · JavaScript 셋 다 브라우저에서 도는 프론트엔드.</span> 백엔드는 따로 있는 서버(데이터베이스 등)이고, 이 게임에는 서버가 없다. CSS와 JavaScript를 가르는 기준은 「모양이냐, 동작이냐」.</li>
+          <li><span class="yes">✓</span> 화면에 보이는 최종 디자인을 담당한다 — 맞습니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>눌러 보기 — 규칙 하나가 화면을 바꾼다</h3>
+        <ul class="try" id="try-css"></ul>
+        <details class="code" data-file="styles.css"><summary>styles.css 전문 <small>펼치면 이 안에서 스크롤 · 규칙 한 줄을 누르거나 글자를 끌어 고르면 그 규칙이 꾸미는 칸이 빛남</small></summary><pre class="codeview" id="code-css"></pre></details>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="pane" id="pane-js" hidden>
+      <div class="card k-js">
+        <h2>JavaScript — 동작: 「무엇을 하면 무엇이 바뀌는가」</h2>
+        <p class="def"><b>「A를 누르면 → C라는 규칙(함수 · 계산)을 거쳐 → B라는 결과」</b>를 만든다. 계산만이 아니라 ① 게임의 <b>상태</b>(금고 · 사람 · 날짜)를 기억하고 ② <b>시간</b>이 흐르게 하고 ③ 그 결과를 HTML · CSS에 <b>반영해 화면을 다시 그리고</b>(글자 바꾸기 · 꼬리표 붙이기 · 그림판에 그리기) ④ <b>저장</b>한다. 게임의 숫자 「설정」은 <code>script.js</code> 맨 위 <code>CFG</code> 에 모여 있다.</p>
+        <p class="like">비유 — 집의 <b>전기와 배관</b>. 스위치(단추)를 누르면 전등(화면)이 켜지게 이어 주는 것.</p>
+      </div>
+      <div class="card">
+        <h3>헷갈리기 쉬운 곳</h3>
+        <ul class="fix">
+          <li><span class="no">✗</span> 백엔드에서 값을 계산 → <span class="yes">이 게임의 JavaScript는 브라우저 안(프론트엔드)에서 돈다.</span> (JavaScript를 서버에서 돌릴 수도 있지만, 여기서는 아니다)</li>
+          <li><span class="yes">✓</span> A 버튼 클릭 → C 중간식 → B 결과 — 정확합니다. 아래 「세 파일이 만나는 곳」에서 단추 하나로 따라가 보세요.</li>
+          <li><span class="yes">＋</span> 화면을 고치는 것도 JavaScript다. HTML은 처음 틀만 주고, 숫자 · 소식 · 명단은 JavaScript가 계속 채워 넣는다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>눌러 보기 — JavaScript가 바꾸는 곳</h3>
+        <ul class="try" id="try-js"></ul>
+        <details class="code" data-file="script.js"><summary>script.js 전문 <small>펼치면 이 안에서 스크롤 · 함수 줄을 누르면 그 함수가 그리는 칸이 빛남</small></summary><pre class="codeview" id="code-js"></pre></details>
+      </div>
+    </div>
+
+    <!-- 세 파일이 만나는 곳 -->
+    <div class="pane" id="pane-all" hidden>
+      <div class="card k-all">
+        <h2>세 파일이 만나는 곳</h2>
+        <p class="def"><code>index.html</code> 이 나머지 둘을 부른다 — <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code> 와 <code>&lt;script src="script.js"&gt;</code>. 그 뒤로는 <b>JavaScript가 HTML의 칸을 찾아 고치고, CSS는 그 칸에 붙은 꼬리표에 맞춰 모양을 바꾼다.</b></p>
+      </div>
+      <div class="card">
+        <h3>단추 하나로 따라가 보기</h3>
+        <ul class="try" id="try-all"></ul>
+        <p class="hint">「무겁게 35%」를 누르는 장면을 네 걸음으로 나눠 보여 줍니다. 파랑 = HTML, 금색 = CSS, 초록 = JavaScript.</p>
+      </div>
+      <div class="card">
+        <h3>규칙은 화면을 모른다</h3>
+        <p class="def">이 게임의 JavaScript는 둘로 나뉜다. <b>규칙</b>(하루가 흐르면 무엇이 바뀌나)은 화면을 건드리지 않고, <b>화면</b>(render · 그림)은 규칙을 바꾸지 않는다. 그래서 브라우저 콘솔에서 <code>selfTest(60, 5)</code> 를 부르면 화면 없이 마을 다섯을 60년씩 돌려 볼 수 있다.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const frame = $('game'), box = $('frameBox');
+const GAME_W = 1280, GAME_H = 900;
+let gw = null, gd = null;        // 액자 속 게임의 window · document
+let narrow = false;              // 「좁은 화면」 보기 중인가
+let lastTargets = [];            // 지금 빛나는 것 (스크롤하면 다시 그림)
+let timers = [];
+
+// ── 액자 크기: 게임은 1280 × 900 으로 띄우고 칸 너비에 맞춰 줄인다 ──
+function fit() {
+  const w = narrow ? 420 : GAME_W, h = narrow ? 1500 : GAME_H;
+  const s = Math.min(1, box.clientWidth / w);
+  frame.style.width = w + 'px';
+  frame.style.height = h + 'px';
+  frame.style.transform = 'scale(' + s + ')';
+  box.style.height = Math.round(h * s) + 'px';
+  if (gd) gd.documentElement.style.setProperty('--xp-s', s);   // 줄인 만큼 이름표 · 테두리를 키운다
+}
+new ResizeObserver(fit).observe(box);
+fit();
+
+// ── 게임 안에서 부르기 (게임의 변수는 액자 안에서만 보인다) ──
+function game(code) { try { return gw.eval(code); } catch (e) { console.warn(e); return undefined; } }
+
+frame.addEventListener('load', () => {
+  gw = frame.contentWindow; gd = frame.contentDocument;
+  if (!gd || !gw.eval) { say('게임 화면을 짚을 수 없습니다. 게임과 같은 주소에서 여세요.'); return; }
+  const st = gd.createElement('style');
+  st.textContent = `
+    .xp-box{position:absolute;z-index:9999;pointer-events:none;border:calc(3px / var(--xp-s,1)) solid var(--xp,#ffde59);background:color-mix(in srgb,var(--xp,#ffde59) 14%,transparent);border-radius:6px;box-shadow:0 0 0 calc(2px / var(--xp-s,1)) rgba(0,0,0,.65),0 0 calc(18px / var(--xp-s,1)) var(--xp,#ffde59);animation:xpP 1.2s ease-in-out infinite}
+    .xp-box[data-label]::after{content:attr(data-label);position:absolute;left:calc(var(--xp-lx,0px) / var(--xp-s,1));top:calc(-24px / var(--xp-s,1));background:var(--xp,#ffde59);color:#10141c;font:700 calc(13px / var(--xp-s,1))/1.7 "Malgun Gothic",sans-serif;padding:0 calc(7px / var(--xp-s,1));border-radius:4px;white-space:nowrap}
+    .xp-box.below[data-label]::after{top:auto;bottom:calc(-24px / var(--xp-s,1))}
+    .xp-box.rt[data-label]::after{left:auto;right:calc(var(--xp-lx,0px) / var(--xp-s,1))}
+    @keyframes xpP{50%{background:color-mix(in srgb,var(--xp,#ffde59) 30%,transparent)}}`;
+  gd.head.appendChild(st);
+  fit();
+  // 설명용 마을: 10년 돌린 마을을 멈춰 둔다
+  game(`state = newState(42); state.delegate.knight = true;
+        for (let i = 0; i < 10 * 48; i++) stepDay(state);
+        state.speed = 0; state.lastBattle = null; ui.tab = 'lord'; saveState(state); render(state);`);
+  gd.addEventListener('scroll', redraw, true);
+  gw.addEventListener('resize', redraw);
+  say('설명용 마을(10년째)을 띄웠습니다. 오른쪽에서 하나를 눌러 보세요.');
+});
+
+// ── 빛내기 ──
+const COLOR = { html: '#6fb4ff', css: '#f0c674', js: '#8fd694', all: '#c5a3ff' };
+function clearBoxes() { if (gd) gd.querySelectorAll('.xp-box').forEach(e => e.remove()); }
+function visible(el) { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
+// targets: [{ sel, label, color }]
+function light(targets, scroll = true) {
+  if (!gd) return 0;
+  clearBoxes();
+  lastTargets = targets;
+  let n = 0, first = null, ti = -1;
+  for (const t of targets) {
+    ti++;
+    let els = [];
+    try { els = [...gd.querySelectorAll(t.sel)].filter(visible); } catch (e) { continue; }
+    els.slice(0, 60).forEach((el, i) => {
+      if (!first) first = el;
+      const r = el.getBoundingClientRect();
+      const b = gd.createElement('div');
+      b.className = 'xp-box' + (r.top < 30 ? ' below' : '') + (r.left + r.width / 2 > gw.innerWidth * 0.6 ? ' rt' : '');
+      b.style.cssText = `left:${r.left + gw.scrollX - 3}px;top:${r.top + gw.scrollY - 3}px;width:${r.width + 6}px;height:${r.height + 6}px;--xp:${t.color || COLOR[pane]};--xp-lx:${ti * 240}px`;
+      if (t.label && (i === 0 || t.every)) b.dataset.label = t.label;
+      gd.body.appendChild(b);
+      n++;
+    });
+  }
+  if (first && scroll) first.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  return n;
+}
+function redraw() { if (lastTargets.length) { const keep = lastTargets; light(keep, false); } }
+function say(html) { $('now').innerHTML = html; }
+function stopTimers() { timers.forEach(clearTimeout); timers = []; }
+function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+// 게임의 탭 · 작은 탭을 연다 (보이지 않는 칸을 짚기 전에)
+function openTab(tab, sub) {
+  game(`ui.tab = ${JSON.stringify(tab)}; ${sub ? 'ui.sub = ' + JSON.stringify(sub) + ';' : ''} document.getElementById('panel').scrollTop = 0; render(state);`);
+}
+// 클래스 이름 → 그 모양이 보이는 탭
+const WHERE = {
+  goal: ['lord'], todo: ['lord'], todos: ['lord'], pol: ['lord'], seg: ['lord'], toggle: ['lord'], cnt: ['lord'], 'row-btns': ['lord'], 'gold-edge': ['lord'],
+  sub: ['adv', 'team'], team: ['adv', 'team'], mem: ['adv', 'team'], verdict: ['adv', 'team'], hd: ['adv', 'team'], bd: ['adv', 'team'], ord: ['adv', 'team'],
+  p: ['adv', 'roster'], chip: ['adv', 'roster'], tbar: ['adv', 'roster'], top: null, nm: ['adv', 'roster'], ag: ['adv', 'roster'], st: ['adv', 'roster'], act: ['adv', 'roster'],
+  cand: ['adv', 'recruit'], trades: ['adv', 'store'], lv: ['castle'], fl: ['pit'], unit: ['army'], medal: ['army'], kv: ['castle'], bld3: ['castle'], pips: ['castle'], log: ['log'],
+};
+function tabFor(sel) {
+  if (/#tab-(\w+)/.test(sel)) return [RegExp.$1];
+  const m = sel.match(/\.([a-z0-9-]+)/i);
+  return m && WHERE[m[1]] ? WHERE[m[1]] : null;
+}
+
+// ── 눌러 보기 목록 ──
+const TRY = {
+  html: [
+    { code: '<header class="top">', text: '머리 — 이름 · 날짜 · 빠르기 단추', t: [{ sel: 'header.top', label: '<header> 머리' }] },
+    { code: '<section class="res">', text: '자원 카드 여덟 — 상자 하나 안에 카드 여덟', t: [{ sel: '.res', label: '<section class="res"> 바깥 상자' }, { sel: '.pill', label: '<div class="pill"> 카드', every: false }] },
+    { code: '<main> → #left · #right', text: '큰 상자 둘. 「왼쪽에 놓아라」는 HTML이 아니라 CSS', t: [{ sel: '#left', label: '<div id="left">' }, { sel: '#right', label: '<div id="right">' }] },
+    { code: '<canvas id="scene">', text: '그림판 — 빈 판만 HTML, 그리는 건 JavaScript', t: [{ sel: '#scene', label: '<canvas id="scene">' }] },
+    { code: '#stage > #over > #raid', text: '양파 껍질 — 그림 상자 안의, 얹는 상자 안의, 예고 상자', t: [{ sel: '#stage', label: '① #stage', color: '#6fb4ff' }, { sel: '#over', label: '② #over', color: '#c5a3ff' }, { sel: '#raid', label: '③ #raid', color: '#f0c674' }] },
+    { code: '<div id="ticker"> × 4', text: '소식 네 줄 — 빈 줄 넷을 미리 만들어 둠', t: [{ sel: '#ticker div', label: '빈 줄 넷 (글자는 JS가)', every: false }] },
+    { code: '<nav id="tabs">', text: '탭 단추 여섯', t: [{ sel: '#tabs button', label: '<button> × 6' }] },
+    { code: '<section hidden>', text: '숨겨진 영역 — 탭 내용 여섯 가운데 지금 보이는 하나', t: [{ sel: '#panel .tab-panel:not([hidden])', label: '보이는 탭 (나머지 다섯은 hidden)' }], demo: 'tabs' },
+    { code: 'data-act="…"', text: '단추의 이름표 — 무엇을 할지 「이름」만 적음', t: [{ sel: '#tab-lord [data-act], .speed [data-act]', label: 'data-act 이름표', every: false }], tab: ['lord'] },
+  ],
+  css: [
+    { code: ':root { --gold: … }', text: '색 변수 — 한 곳을 바꾸면 화면의 금색이 모두 바뀐다', demo: 'color' },
+    { code: 'main { display: grid }', text: '두 단 배치 1.6 : 1 — 「한 단으로 바꿔 보기」', demo: 'grid', t: [{ sel: '#left', label: '1.6' }, { sel: '#right', label: '1' }] },
+    { code: '.res { gap: 8px }', text: '사이 띄우기 — 줄무늬가 gap 이 만든 틈', demo: 'gap' },
+    { code: '.pill { border-radius: 8px }', text: '테두리 · 둥근 모서리 · 바탕색', t: [{ sel: '.pill', label: '.pill' }] },
+    { code: '#raid { position: absolute }', text: '그림 위에 얹기 — 예고 상자와 집사의 말', t: [{ sel: '#raid', label: 'position: absolute' }, { sel: '#advice', label: '#advice — 금빛 왼쪽 선' }] },
+    { code: 'button.on', text: '상태에 따른 모양 — 눌린 단추', t: [{ sel: 'button.on', label: '.on' }], tab: ['lord'] },
+    { code: 'button:disabled', text: '누를 수 없는 단추는 흐리게 (opacity: .4)', t: [{ sel: 'button:disabled', label: ':disabled', every: false }] },
+    { code: 'image-rendering: pixelated', text: '그림의 네모를 그대로 키움 — 「부드럽게 해 보기」', demo: 'pixel', t: [{ sel: '#scene', label: 'pixelated' }] },
+    { code: '#ticker div { height: 25px }', text: '높이 못 박기 — 소식이 길어도 아래 칸이 오르내리지 않게', t: [{ sel: '#ticker div', label: 'height: 25px', every: true }] },
+    { code: '@media (max-width: 1000px)', text: '좁은 화면 — 「폭을 줄여 보기」', demo: 'narrow' },
+  ],
+  js: [
+    { code: 'render(state)', text: 'JavaScript가 매번 채워 넣는 글자들', t: [{ sel: '#date', label: '#date' }, { sel: '.pill .v', label: '값', every: false }, { sel: '#ticker div', label: '소식', every: false }] },
+    { code: 'stepDay(state)', text: '하루 흘려 보기 — 규칙이 돌고, 화면이 다시 그려진다', demo: 'day' },
+    { code: 'drawScene(ctx, state)', text: '그림판에 그리기 — 초당 서른 번쯤', t: [{ sel: '#scene', label: 'drawScene — 하늘 · 구멍 · 시설 · 사람' }] },
+    { code: 'todoList(state)', text: '「지금 할 일」 — 상태를 읽어 줄 셋을 고름', t: [{ sel: '#todo', label: 'todoList → renderLord' }], tab: ['lord'] },
+    { code: 'renderAdv(state)', text: '사람 카드 — 명단을 매번 새로 만듦', t: [{ sel: '#adv-body .p', label: '카드 (JS가 만든 HTML)', every: false }], tab: ['adv', 'roster'] },
+    { code: 'wave(state) → startScene', text: '범람 불러 보기 — 싸움 장면 → 보고 창', demo: 'flood' },
+    { code: 'saveState(state)', text: '저장 — 브라우저의 localStorage 에 JSON 으로 (화면에는 안 보임)', t: [] },
+  ],
+  all: [
+    { code: '① HTML', text: '단추가 「있다」 — <button data-act="tax" data-arg="35">', demo: 'tax' },
+  ],
+};
+
+let pane = 'html';
+function drawTry() {
+  for (const k of Object.keys(TRY)) {
+    const ul = $('try-' + k);
+    ul.replaceChildren(...TRY[k].map((it, i) => {
+      const li = document.createElement('li');
+      li.dataset.k = k; li.dataset.i = i;
+      const c = document.createElement('code'); c.textContent = it.code;
+      const d = document.createElement('div'); d.textContent = it.text;
+      if (it.demo) { const s = document.createElement('small'); s.className = 'demo'; s.textContent = '▶ 눌러서 직접 보기'; d.appendChild(s); }
+      li.append(c, d);
+      return li;
+    }));
+  }
+}
+drawTry();
+
+document.addEventListener('click', e => {
+  const tab = e.target.closest('.notes nav button');
+  if (tab) {
+    pane = tab.dataset.k;
+    document.querySelectorAll('.notes nav button').forEach(b => b.setAttribute('aria-selected', String(b === tab)));
+    document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== 'pane-' + pane; });
+    return;
+  }
+  const li = e.target.closest('.try li');
+  if (li) {
+    document.querySelectorAll('.try li.on').forEach(x => x.classList.remove('on'));
+    li.classList.add('on');
+    runItem(TRY[li.dataset.k][Number(li.dataset.i)], li.dataset.k);
+  }
+});
+
+function runItem(it, k) {
+  if (!gd) return;
+  stopTimers();
+  undoDemos(it.demo);
+  if (it.tab) openTab(it.tab[0], it.tab[1]);
+  else if (k !== 'all' && it.demo !== 'flood' && it.demo !== 'day') { /* 지금 탭 그대로 */ }
+  if (it.demo && DEMO[it.demo]) { DEMO[it.demo](it); return; }
+  const n = light((it.t || []).map(t => ({ ...t, color: t.color || COLOR[k] })));
+  say('<b>' + esc(it.code) + '</b> — ' + esc(it.text) + (it.t && it.t.length && !n ? ' <span style="color:var(--red)">(지금 화면에 보이지 않습니다)</span>' : ''));
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+// ── 직접 보기 (잠깐 바꿨다가 되돌리는 것들) ──
+let gridOff = false, pixelOff = false;
+function undoDemos(keep) {
+  if (!gd) return;
+  if (keep !== 'grid' && gridOff) { gd.querySelector('main').style.gridTemplateColumns = ''; gridOff = false; }
+  if (keep !== 'pixel' && pixelOff) { gd.getElementById('scene').style.imageRendering = ''; pixelOff = false; }
+  if (keep !== 'narrow' && narrow) { narrow = false; fit(); }
+  if (keep !== 'gap') gd.querySelectorAll('[data-xp-gap]').forEach(el => { el.style.backgroundImage = ''; delete el.dataset.xpGap; });
+  gd.documentElement.style.removeProperty('--gold');
+}
+const STRIPE = 'repeating-linear-gradient(45deg, rgba(240,198,116,.75) 0 5px, transparent 5px 10px)';
+const DEMO = {
+  tabs() {
+    const tabs = ['lord', 'adv', 'pit', 'army', 'castle', 'log'];
+    say('<b>숨겨진 영역</b> — 탭 내용 여섯은 모두 HTML에 미리 만들어져 있고, 지금 하나만 보입니다. 차례로 열어 봅니다.');
+    tabs.forEach((t, i) => later(i * 900, () => { openTab(t); light([{ sel: '#panel .tab-panel:not([hidden])', label: '#tab-' + t + ' 보임', color: COLOR.html }]); }));
+    later(tabs.length * 900, () => { openTab('lord'); light([{ sel: '#tab-lord', label: '다시 영주', color: COLOR.html }]); });
+  },
+  color() {
+    gd.documentElement.style.setProperty('--gold', '#6ee7ff');
+    light([{ sel: 'header .date, .card.gold-edge, #advice', label: '--gold 를 바꾸면', color: '#6ee7ff' }]);
+    say('<b>:root { --gold }</b> — 금색 변수 하나를 하늘색으로 바꿨습니다. 날짜 · 금테 · 집사의 말이 한꺼번에 바뀝니다. 3초 뒤 되돌립니다.');
+    later(3000, () => { gd.documentElement.style.removeProperty('--gold'); redraw(); });
+  },
+  grid(it) {
+    gridOff = !gridOff;
+    gd.querySelector('main').style.gridTemplateColumns = gridOff ? '1fr' : '';
+    later(60, () => light(gridOff ? [{ sel: '#left', label: '#left (위)' }, { sel: '#right', label: '#right (아래로 내려감)' }] : it.t.map(t => ({ ...t, color: COLOR.css }))));
+    say(gridOff ? '<b>main { grid-template-columns: 1fr }</b> — CSS 한 줄만 바꿨는데 오른쪽 상자가 아래로 내려갔습니다. <b>HTML은 한 글자도 바뀌지 않았습니다.</b> 다시 누르면 되돌립니다.'
+      : '<b>main { grid-template-columns: 1.6fr 1fr }</b> — 원래대로 두 단. 「어디에 놓을지」는 CSS가 정합니다.');
+  },
+  gap() {
+    for (const s of ['.res', '.speed', 'main']) { const el = gd.querySelector(s); if (el) { el.style.backgroundImage = STRIPE; el.dataset.xpGap = '1'; } }
+    light([{ sel: '.res', label: 'gap: 8px — 줄무늬가 보이는 틈', color: COLOR.css }]);
+    say('<b>gap</b> — 상자에 줄무늬를 깔았습니다. 카드가 덮지 않은 <b>틈</b>이 gap 입니다. 자원 카드 사이 · 빠르기 단추 사이 · 두 단 사이를 보세요. HTML에는 「틈」이 없습니다.');
+  },
+  pixel(it) {
+    pixelOff = !pixelOff;
+    gd.getElementById('scene').style.imageRendering = pixelOff ? 'auto' : '';
+    light(it.t.map(t => ({ ...t, label: pixelOff ? 'image-rendering: auto (부드럽게)' : 'pixelated (네모 그대로)', color: COLOR.css })));
+    say(pixelOff ? '<b>image-rendering: auto</b> — 같은 그림인데 키울 때 번지게 했습니다. 다시 누르면 네모로.' : '<b>image-rendering: pixelated</b> — 480 × 270 그림을 네모가 보이게 키웁니다.');
+  },
+  narrow() {
+    narrow = !narrow; fit();
+    later(80, () => light(narrow ? [{ sel: '.res', label: '카드가 줄을 바꿈' }, { sel: '#right', label: '탭이 아래로' }] : []));
+    say(narrow ? '<b>@media (max-width: 1000px)</b> — 게임의 폭을 420px로 줄였습니다. 같은 HTML이 CSS 규칙에 따라 한 단으로 쌓입니다. 다시 누르면 되돌립니다.'
+      : '원래 폭으로 되돌렸습니다.');
+  },
+  day() {
+    game('for (let i = 0; i < 12; i++) stepDay(state); saveState(state); render(state);');
+    light([{ sel: '#date', label: '날짜', color: COLOR.js }, { sel: '.res', label: '숫자들이 바뀜', color: COLOR.js }, { sel: '#ticker', label: '새 소식', color: COLOR.js }]);
+    say('<b>stepDay(state)</b> 를 열두 번 불렀습니다 (한 계절). 규칙 함수가 상태를 바꾸고, <b>render(state)</b> 가 HTML의 칸에 새 글자를 넣었습니다. 다시 누르면 또 한 계절.');
+  },
+  flood() {
+    openTab('lord');
+    game('state.wave.day = state.day + 1; state.speed = 3; render(state);');
+    say('<b>범람</b> — 범람 날을 내일로 당기고 3배로 흘렸습니다. 잠시 뒤 싸움 장면이 그림 위에 뜹니다.');
+    const poll = () => {
+      if (game('!!ui.scene')) { light([{ sel: '#fight', label: '#fight — JS가 띄운 싸움 머리띠', color: COLOR.js }, { sel: '#scene', label: 'drawBattle', color: COLOR.js }]); say('<b>startScene · drawBattle · fightHud</b> — 숨겨 둔 HTML(#fight)을 JS가 보이게 하고, 그림판에 싸움을 그립니다.'); return later(250, poll2); }
+      later(150, poll);
+    };
+    const poll2 = () => {
+      if (gd.getElementById('battle') && !gd.getElementById('battle').hidden) {
+        game('state.speed = 0; render(state);');
+        light([{ sel: '#battle .box', label: '#battle — 숨겨 둔 창을 JS가 엶', color: COLOR.js }]);
+        say('<b>openBattle</b> — HTML에 숨겨 둔 보고 창에 JS가 글자를 채우고 엽니다. 5초 뒤 저절로 닫힙니다 (그것도 JS).');
+        return;
+      }
+      if (game('!!ui.scene')) redraw();
+      later(200, poll2);
+    };
+    later(200, poll);
+  },
+  tax() {
+    openTab('lord');
+    game('setTax(state, 20); render(state);');
+    const btn = '#tab-lord [data-act="tax"][data-arg="35"]';
+    say('<b>① HTML</b> — 단추가 「있다」. <code>&lt;button data-act="tax" data-arg="35"&gt;무겁게 35%&lt;/button&gt;</code> 이름표만 있고 동작은 없습니다.');
+    light([{ sel: btn, label: '① HTML: <button data-act="tax">', color: COLOR.html }]);
+    later(2600, () => {
+      const b = gd.querySelector(btn); if (b) b.click();
+      light([{ sel: btn, label: '② JS: 클릭 → ACTS.tax → setTax(state, 35)', color: COLOR.js }, { sel: '#r-stone-d', label: '② JS: render 가 글자를 고침', color: COLOR.js }]);
+      say('<b>② JavaScript</b> — 클릭을 듣고 <code>data-act</code> 이름표로 <code>ACTS.tax</code> 를 찾아 <code>setTax(state, 35)</code>. 상태가 바뀌고 <code>render</code> 가 「세금 35%」라고 고쳐 씁니다.');
+    });
+    later(5600, () => {
+      light([{ sel: btn, label: '③ CSS: .on 꼬리표 → 눌린 모양', color: COLOR.css }]);
+      say('<b>③ CSS</b> — JS가 단추에 <code>on</code> 꼬리표를 붙이자, <code>button.on { background:#27405c; border-color:var(--frost) }</code> 규칙이 눌린 모양을 입힙니다.');
+    });
+    later(8600, () => {
+      light([{ sel: '#ticker div:first-child', label: '④ JS: 소식 한 줄 · 저장', color: COLOR.js }]);
+      say('<b>④ 다시 JavaScript</b> — 소식에 「세율을 35%로 정했다」를 남기고 <code>saveState</code> 로 저장. 이 네 걸음이 모든 단추에서 똑같이 일어납니다.');
+    });
+  },
+};
+
+// ── 접힌 코드: 펼치면 그 안에서 스크롤, 줄을 누르면(또는 글자를 끌어 고르면) 그 칸이 빛남 ──
+const loaded = {};
+document.querySelectorAll('details.code').forEach(d => d.addEventListener('toggle', () => { if (d.open) loadCode(d.dataset.file); }));
+async function loadCode(file) {
+  if (loaded[file]) return;
+  loaded[file] = true;
+  const pre = $(file === 'index.html' ? 'code-html' : file === 'styles.css' ? 'code-css' : 'code-js');
+  let text;
+  try { text = await (await fetch(file, { cache: 'no-store' })).text(); }
+  catch (e) { pre.textContent = '코드를 읽지 못했습니다. 이 페이지를 인터넷 주소(GitHub Pages)로 여세요. 파일을 더블클릭해 열면 브라우저가 막습니다.'; return; }
+  const lines = text.replace(/\r/g, '').split('\n');
+  const map = file === 'styles.css' ? cssMap(lines) : file === 'index.html' ? htmlMap(lines) : jsMap(lines);
+  pre.replaceChildren(...lines.map((ln, i) => {
+    const s = document.createElement('span');
+    s.className = 'ln';
+    s.dataset.n = i + 1;
+    s.dataset.file = file;
+    if (map[i]) s.dataset.sel = map[i].sel || '', s.dataset.note = map[i].note || '', s.dataset.cls = map[i].cls || '';
+    s.innerHTML = paint(ln, file, map[i]);
+    return s;
+  }));
+}
+function paint(ln, file, m) {
+  const t = esc(ln);
+  if (/^\s*(\/\/|\/\*|\*|<\!--)/.test(ln)) return '<span class="cm">' + t + '</span>';   // <\! — 스크립트 안에 주석 시작 글자를 그대로 쓰지 않는다
+  if (m && m.cls) return '<span class="' + m.cls + '">' + t + '</span>';
+  return t;
+}
+// CSS: 줄마다 그 줄이 속한 규칙의 선택자
+function cssMap(lines) {
+  const out = [];
+  let cur = null, depth = 0, inKey = false, inMedia = false;
+  lines.forEach((ln, i) => {
+    const open = (ln.match(/{/g) || []).length, close = (ln.match(/}/g) || []).length;
+    if (open) {
+      const head = ln.split('{')[0].trim();
+      if (head.startsWith('@media')) { inMedia = true; out[i] = { note: '좁은 화면 규칙 — CSS 칸의 「폭을 줄여 보기」로 보세요', cls: 'sel' }; }
+      else if (head.startsWith('@keyframes')) { inKey = true; out[i] = { sel: '#raid', note: '움직임(깜빡임) 규칙 — 범람이 가깝고 위험할 때 예고 상자에', cls: 'sel' }; }
+      else if (inKey && /^\d|^from|^to/.test(head)) { out[i] = { sel: '#raid' }; }
+      else if (head) { cur = head; out[i] = { sel: head, cls: 'sel' }; }
+    } else if (cur && depth > (inMedia ? 1 : 0)) out[i] = { sel: cur };
+    depth += open - close;
+    if (depth <= (inMedia ? 1 : 0)) { if (inKey && depth <= (inMedia ? 1 : 0)) inKey = false; cur = null; }
+    if (depth === 0) inMedia = false;
+  });
+  return out;
+}
+// HTML: id · class · 태그로 짚을 곳
+function htmlMap(lines) {
+  return lines.map(ln => {
+    if (/<(link|scr[i]pt)\b/.test(ln)) return { note: 'index.html 이 나머지 두 파일을 부르는 줄', cls: 'tag' };
+    const id = ln.match(/id="([^"]+)"/);
+    if (id) return { sel: '#' + id[1], cls: 'tag' };
+    const tag = ln.match(/<([a-z0-9]+)[^>]*class="([^"]+)"/);
+    if (tag) return { sel: tag[1] + '.' + tag[2].split(' ')[0], cls: 'tag' };
+    const bare = ln.match(/^\s*<(header|main|nav|section)\b/);
+    if (bare) return { sel: bare[1], cls: 'tag' };
+    return null;
+  });
+}
+// JavaScript: 함수 이름 → 그 함수가 그리는 칸
+const JS_AREA = {
+  render: { sel: '.res, #raid, #advice, #ticker, #tabs', note: '머리 · 자원 카드 · 예고 · 소식 · 탭을 고쳐 씀' },
+  renderLord: { sel: '#tab-lord', tab: ['lord'] }, renderAdv: { sel: '#adv-body', tab: ['adv'] }, renderPit: { sel: '#pit-body', tab: ['pit'] },
+  renderArmy: { sel: '#army-body', tab: ['army'] }, renderCastle: { sel: '#castle-body', tab: ['castle'] }, renderLog: { sel: '#tab-log', tab: ['log'] },
+  drawScene: { sel: '#scene' }, building: { sel: '#scene' }, drawBattle: { sel: '#scene' }, fightHud: { sel: '#fight' },
+  todoList: { sel: '#todo', tab: ['lord'] }, nextGoal: { sel: '#goal', tab: ['lord'] }, toast: { sel: '#toast' },
+  advTeams: { sel: '#adv-body', tab: ['adv', 'team'] }, advAnnex: { sel: '#adv-body', tab: ['adv', 'annex'] }, advRecruit: { sel: '#adv-body', tab: ['adv', 'recruit'] },
+  advRoster: { sel: '#adv-body', tab: ['adv', 'roster'] }, advStore: { sel: '#adv-body', tab: ['adv', 'store'] }, bossCard: { sel: '#adv-body', tab: ['adv', 'team'] },
+};
+function jsMap(lines) {
+  let cur = null;
+  return lines.map(ln => {
+    const f = ln.match(/^function (\w+)/);
+    if (f) cur = f[1];
+    else if (/^const CFG/.test(ln)) cur = 'CFG';
+    else if (/^(const|let) /.test(ln)) cur = null;     // 맨 위의 다른 값은 함수에 묶지 않는다
+    const a = JS_AREA[cur];
+    const head = !!f;
+    if (cur === 'CFG') return { note: '숫자표 CFG — 화면이 아니라 규칙의 숫자', cls: f ? 'fn' : '' };
+    if (a) return { sel: a.sel, tab: a.tab, note: cur + ' — 이 함수가 그리는 곳', cls: head ? 'fn' : '' };
+    if (cur) return { note: cur + ' — 규칙 · 명령 함수는 화면을 모릅니다 (상태만 바꿈)', cls: head ? 'fn' : '' };
+    return null;
+  });
+}
+function pickLine(ln) {
+  if (!ln || !gd) return;
+  document.querySelectorAll('.codeview .ln.on').forEach(x => x.classList.remove('on'));
+  ln.classList.add('on');
+  stopTimers();
+  undoDemos();
+  const file = ln.dataset.file, sel = ln.dataset.sel, note = ln.dataset.note;
+  const code = '<code>' + esc(ln.textContent.trim().slice(0, 90)) + '</code>';
+  if (!sel) { clearBoxes(); lastTargets = []; say(code + (note ? ' — ' + esc(note) : ' — 이 줄은 화면의 어느 칸을 짚지 않습니다.')); return; }
+  // 그 칸이 보이는 탭을 연다
+  if (file === 'script.js') {
+    const f = Object.entries(JS_AREA).find(([, v]) => v.sel === sel);
+    if (f && f[1].tab) openTab(f[1].tab[0], f[1].tab[1]);
+  } else {
+    const where = tabFor(sel);
+    if (where) openTab(where[0], where[1]);
+  }
+  // CSS 선택자에서 :hover 같은 상태를 떼어 짚을 수 있게
+  const clean = sel.split(',').map(p => p.replace(/::?[a-z-]+(\([^)]*\))?/gi, '').trim()).filter(Boolean)
+    .map(p => p === '*' || p === 'html' ? 'body' : p).join(', ') || 'body';
+  const color = file === 'styles.css' ? COLOR.css : file === 'index.html' ? COLOR.html : COLOR.js;
+  const n = light([{ sel: clean, label: sel.length > 40 ? sel.slice(0, 40) + '…' : sel, color }]);
+  say(code + ' — ' + (note ? esc(note) + ' · ' : '') + (n ? '빛나는 곳이 이 줄이 ' + (file === 'styles.css' ? '꾸미는' : file === 'index.html' ? '만드는' : '그리는') + ' 칸입니다 (' + n + '곳).'
+    : '<span style="color:var(--red)">지금 화면에 보이지 않는 칸입니다</span> (다른 탭 · 싸움 · 창에서 보임).'));
+}
+document.addEventListener('click', e => { const ln = e.target.closest('.codeview .ln'); if (ln && !String(getSelection())) pickLine(ln); });
+document.addEventListener('mouseup', () => {
+  const s = getSelection();
+  if (!s || !String(s).trim()) return;
+  const node = s.anchorNode && (s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement);
+  const ln = node && node.closest('.codeview .ln');
+  if (ln) pickLine(ln);
+});
+</script>
+</body>
+</html>

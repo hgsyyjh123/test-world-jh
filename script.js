@@ -21,7 +21,8 @@
 // 1. CFG — 숫자표
 // ─────────────────────────────────────────────────────────────
 const CFG = {
-  saveKey: 'bukbu-html',
+  // 설명 페이지(explain.html)의 액자 속 게임은 주소에 ?demo 가 붙어, 진짜 판과 따로 저장한다
+  saveKey: typeof location !== 'undefined' && /[?&]demo\b/.test(location.search) ? 'bukbu-html-demo' : 'bukbu-html',
   saveVersion: 2,
   logKeep: 60,
 
