@@ -95,6 +95,26 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
 .codeview .fn { color: var(--c-js); }
 .hint { color: var(--dim); font-size: 12px; margin: 4px 0 0; }
 
+/* 켜고 꺼 보기 스위치 */
+.controls nav button[data-k="onoff"][aria-selected="true"] { border-bottom-color: var(--frost); }
+.switches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sw { display: flex; align-items: center; gap: 10px; padding: 10px 12px; text-align: left; background: var(--panel2); }
+.sw .knob { position: relative; flex: none; width: 40px; height: 22px; border-radius: 11px; background: #3a4558; transition: background .15s; }
+.sw .knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #c9d2de; transition: left .15s; }
+.sw[aria-pressed="true"] .knob::after { left: 21px; background: #fff; }
+.sw[data-sw="html"][aria-pressed="true"] .knob { background: var(--c-html); }
+.sw[data-sw="css"][aria-pressed="true"] .knob { background: var(--c-css); }
+.sw[data-sw="js"][aria-pressed="true"] .knob { background: var(--c-js); }
+.sw b { display: block; font-size: 14px; }
+.sw small { display: block; font-size: 12px; color: var(--dim); }
+.sw[aria-pressed="false"] b { color: var(--dim); text-decoration: line-through; }
+.sw.idle { opacity: .55; }
+.swfoot { display: flex; justify-content: flex-end; margin-top: 8px; }
+#noHtml { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 13px; text-align: center; padding: 20px; pointer-events: none; }
+#noHtml[hidden] { display: none; }
+.k-onoff h2 { color: var(--frost); }
+
+@media (max-width: 520px) { .switches { grid-template-columns: 1fr; } }
 @media (max-width: 1000px) {
   .xp { grid-template-columns: 1fr; grid-template-areas: "controls" "stage" "details"; }
   .stagewrap { position: static; }
@@ -116,16 +136,25 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
       <button type="button" role="tab" data-k="css">CSS</button>
       <button type="button" role="tab" data-k="js">JavaScript</button>
       <button type="button" role="tab" data-k="all">세 파일이 만나는 곳</button>
+      <button type="button" role="tab" data-k="onoff">켜고 꺼 보기</button>
     </nav>
     <div class="btnpane" id="btn-html"><p class="lead">눌러 보세요 — 게임 화면에 「무엇이」 있는지 하나씩 짚어 줄게요</p><div class="trybtns" id="try-html"></div></div>
     <div class="btnpane" id="btn-css" hidden><p class="lead">눌러 보세요 — CSS 규칙 하나가 화면을 어떻게 바꾸는지 보여 줄게요</p><div class="trybtns" id="try-css"></div></div>
     <div class="btnpane" id="btn-js" hidden><p class="lead">눌러 보세요 — JavaScript가 무엇을 바꾸는지 보여 줄게요</p><div class="trybtns" id="try-js"></div></div>
     <div class="btnpane" id="btn-all" hidden><p class="lead">눌러 보세요 — 「무겁게 35%」 버튼 하나가 눌릴 때 세 파일이 차례로 일하는 모습을 네 걸음으로 보여 줄게요 (파랑 = HTML, 금색 = CSS, 초록 = JavaScript)</p><div class="trybtns" id="try-all"></div></div>
+    <div class="btnpane" id="btn-onoff" hidden><p class="lead">눌러 보세요 — 세 파일을 하나씩 꺼 보면, 각자 맡은 일이 무엇이었는지 보여요</p>
+      <div class="switches">
+        <button type="button" class="sw" data-sw="html" aria-pressed="true"><span class="knob"></span><span><b>HTML</b><small>부품 · 켜짐</small></span></button>
+        <button type="button" class="sw" data-sw="css" aria-pressed="true"><span class="knob"></span><span><b>CSS</b><small>꾸밈 · 켜짐</small></span></button>
+        <button type="button" class="sw" data-sw="js" aria-pressed="true"><span class="knob"></span><span><b>JavaScript</b><small>움직임 · 켜짐</small></span></button>
+      </div>
+      <div class="swfoot"><button type="button" id="swAll">모두 다시 켜기</button></div>
+    </div>
     <p id="now">위의 단추를 하나 눌러 보세요. 무엇을 짚었는지 여기에서 설명해 주고, 게임 화면에서 그 부분이 빛나요.</p>
   </section>
 
   <section class="stagewrap" aria-label="게임 화면">
-    <div class="frame-box" id="frameBox"><iframe id="game" src="index.html?demo" title="북부대공 게임 화면"></iframe></div>
+    <div class="frame-box" id="frameBox"><iframe id="game" src="index.html?demo" title="북부대공 게임 화면"></iframe><div id="noHtml" hidden>HTML이 없어서 텅 비었어요.<br>보여 줄 부품이 하나도 없어요.</div></div>
     <div class="legend"><span><i style="background:var(--c-html)"></i>HTML — 무엇이 있나</span><span><i style="background:var(--c-css)"></i>CSS — 어떻게 보이나</span><span><i style="background:var(--c-js)"></i>JavaScript — 무엇이 바뀌나</span></div>
   </section>
 
@@ -208,6 +237,24 @@ details.code summary small { color: var(--dim); margin-left: 6px; }
         <p class="def">이 게임의 JavaScript는 두 부분으로 나뉘어 있어요. 하나는 <b>규칙</b>(하루가 지나면 무엇이 바뀌나)이고, 하나는 <b>화면</b>(바뀐 것을 그리기)이에요. 규칙은 화면을 건드리지 않아요. 그래서 화면 없이 규칙만 따로 돌려 볼 수 있어요. 브라우저 콘솔(F12 → Console)에서 <code>selfTest(60, 5)</code>를 치면, 마을 다섯 개를 60년씩 순식간에 돌려 보고 숫자가 망가지지 않았는지 알려 줘요.</p>
       </div>
     </div>
+
+    <!-- 켜고 꺼 보기 -->
+    <div class="pane" id="pane-onoff" hidden>
+      <div class="card k-onoff">
+        <h2>켜고 꺼 보기 — 사라지는 것이 그 파일이 하던 일이에요</h2>
+        <p class="def">위의 스위치로 세 파일을 하나씩 꺼 보세요. 껐을 때 화면에서 <b>사라지는 것</b>이 바로 그 파일이 맡고 있던 일이에요.</p>
+        <ul class="fix">
+          <li><b style="color:var(--c-css)">CSS를 끄면</b> — 색, 두 칸 배치, 카드 모양, 버튼 모양이 사라져요. 부품들이 위에서 아래로 줄줄이 늘어선, 꾸미기 전의 맨얼굴이 나와요. 그래도 날짜는 흐르고 버튼도 눌려요. 움직임은 JavaScript가 맡고 있으니까요.</li>
+          <li><b style="color:var(--c-js)">JavaScript를 끄면</b> — 꾸밈과 배치는 그대로예요. 그런데 날짜, 숫자, 소식 칸이 비고, 그림판에는 아무것도 그려지지 않아요. 버튼을 눌러도 아무 일도 일어나지 않아요.</li>
+          <li><b style="color:var(--c-html)">HTML을 끄면</b> — 화면이 텅 비어요. CSS는 꾸밀 부품이 없고, JavaScript는 바꿀 부품이 없어요. 게다가 「CSS 파일과 JavaScript 파일을 불러오라」고 적어 둔 곳이 HTML이라서, 두 파일은 아예 읽히지도 않아요.</li>
+        </ul>
+        <p class="like">비유하면 — 집에서 벽지와 가구 배치를 걷어 내면(CSS) 맨 콘크리트 방이 보이고, 전기를 끊으면(JavaScript) 스위치를 눌러도 불이 안 켜져요. 그런데 집 자체(HTML)를 빼 버리면, 벽지를 바를 벽도 전기를 놓을 자리도 없어요.</p>
+      </div>
+      <div class="card">
+        <h3>선생님의 한마디</h3>
+        <p class="def">진짜 게임 파일은 한 글자도 바꾸지 않았어요. 이 설명 페이지가 게임을 띄울 때, 끈 파일만 빼고 띄운 거예요. 「게임만 열기」로 여는 게임은 언제나 세 파일이 다 켜진 그대로예요.</p>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -218,13 +265,17 @@ const frame = $('game'), box = $('frameBox');
 const GAME_W = 1280, GAME_H = 900;
 let gw = null, gd = null;        // 액자 속 게임의 window · document
 let narrow = false;              // 「좁은 화면」 보기 중인가
+let plainView = false;           // 켜고 꺼 보기에서 CSS를 끈 화면인가 (흰 바탕 · 덜 줄임)
 let lastTargets = [];            // 지금 빛나는 것 (스크롤하면 다시 그림)
 let timers = [];
 
 // ── 액자 크기: 게임은 1280 × 900 으로 띄우고 칸 너비에 맞춰 줄인다 ──
 function fit() {
-  const w = narrow ? 420 : GAME_W, h = narrow ? 1500 : GAME_H;
+  // CSS를 끈 화면은 글자가 읽히게 덜 줄인다 (액자 높이는 그대로)
+  const w = narrow ? 420 : plainView ? Math.max(640, box.clientWidth) : GAME_W;
   const s = Math.min(1, box.clientWidth / w);
+  const h = narrow ? 1500 : plainView ? Math.round(GAME_H * Math.min(1, box.clientWidth / GAME_W) / s) : GAME_H;
+  frame.style.background = plainView ? '#fff' : '';   // 꾸밈이 없는 페이지는 흰 바탕에 검은 글자
   frame.style.width = w + 'px';
   frame.style.height = h + 'px';
   frame.style.transform = 'scale(' + s + ')';
@@ -249,13 +300,16 @@ frame.addEventListener('load', () => {
     @keyframes xpP{50%{background:color-mix(in srgb,var(--xp,#ffde59) 30%,transparent)}}`;
   gd.head.appendChild(st);
   fit();
+  cssApply();
+  if (!liveGame()) return;   // 켜고 꺼 보기: JavaScript를 뺀 화면 · 빈 화면
   // 설명용 마을: 10년 돌린 마을을 멈춰 둔다
   game(`state = newState(42); state.delegate.knight = true;
         for (let i = 0; i < 10 * 48; i++) stepDay(state);
         state.speed = 0; state.lastBattle = null; ui.tab = 'lord'; saveState(state); render(state);`);
   gd.addEventListener('scroll', redraw, true);
   gw.addEventListener('resize', redraw);
-  say('설명용 마을(10년째)을 열어 두었어요. 위의 단추를 하나 눌러 보세요.');
+  if (pane === 'onoff') { game('state.speed = 3; render(state);'); swSay(); }
+  else say('설명용 마을(10년째)을 열어 두었어요. 위의 단추를 하나 눌러 보세요.');
 });
 
 // ── 빛내기 ──
@@ -290,6 +344,75 @@ function redraw() { if (lastTargets.length) { const keep = lastTargets; light(ke
 function say(html) { $('now').innerHTML = html; }
 function stopTimers() { timers.forEach(clearTimeout); timers = []; }
 function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+// ── 켜고 꺼 보기: 끈 파일만 빼고 게임을 띄운다 (진짜 게임 파일은 그대로) ──
+const sw = { html: true, css: true, js: true };
+let gameHtml = null;                      // index.html 의 글 (JavaScript를 뺀 화면을 만들 때 씀)
+const liveGame = () => sw.html && sw.js;  // 게임이 실제로 돌아가는 화면인가
+function cssApply() { if (!gd) return; const l = gd.querySelector('link[rel="stylesheet"]'); if (l) l.disabled = !sw.css; }
+function paintSwitches() {
+  const word = { html: '부품', css: '꾸밈', js: '움직임' };
+  document.querySelectorAll('.sw').forEach(b => {
+    const k = b.dataset.sw, idle = k !== 'html' && !sw.html;
+    b.setAttribute('aria-pressed', String(sw[k]));
+    b.classList.toggle('idle', idle);
+    b.querySelector('small').textContent = word[k] + ' · ' + (sw[k] ? (idle ? '켜짐 (그런데 읽히지 않음)' : '켜짐') : '꺼짐');
+  });
+  $('noHtml').hidden = sw.html;
+  plainView = pane === 'onoff' && sw.html && !sw.css;
+  fit();
+}
+const SW_SAY = {
+  cj: '<b>셋 다 켬</b> — 평소의 게임이에요. HTML이 부품을 만들고, CSS가 꾸미고, JavaScript가 움직여요. 날짜가 2초마다 넘어가는 것도 보세요. 이제 스위치를 하나씩 꺼 보세요.',
+  j: '<b>CSS를 껐어요</b> — 색도, 두 칸 배치도, 카드 모양도 사라졌어요. 부품들이 위에서 아래로 줄줄이 늘어섰죠? 이게 꾸미기 전 HTML의 맨얼굴이에요. 그래도 날짜는 계속 넘어가고 버튼도 눌려요. 움직임은 JavaScript가 맡고 있으니까요. (게임 화면 안을 굴리면 아래쪽도 보여요)',
+  c: '<b>JavaScript를 껐어요</b> — 꾸밈과 배치는 그대로예요. 그런데 날짜, 숫자, 소식 칸이 비었고, 그림판에는 아무것도 그려지지 않았어요. 버튼을 눌러도 아무 일도 일어나지 않아요. 비어 버린 곳이 전부 JavaScript가 채우던 곳이에요.',
+  '': '<b>HTML만 남겼어요</b> — 꾸밈도 움직임도 없이 부품만 위에서 아래로 늘어서 있어요. 글자, 버튼, 빈 그림판은 있지만 숫자 칸은 비어 있고, 눌러도 아무 일도 없어요. 설계도만 있는 집이에요.',
+  none: '<b>HTML을 껐어요</b> — 텅 비었죠? CSS는 꾸밀 부품이 없고, JavaScript는 바꿀 부품이 없어요. 게다가 「styles.css와 script.js를 불러오라」고 적어 둔 곳이 바로 HTML이라서, 다른 두 스위치가 켜져 있어도 두 파일은 읽히지도 않아요.',
+};
+function swSay() { say(sw.html ? SW_SAY[(sw.css ? 'c' : '') + (sw.js ? 'j' : '')] : SW_SAY.none); }
+async function applySwitches() {
+  stopTimers(); clearBoxes(); lastTargets = [];
+  paintSwitches();
+  const shownLive = !frame.hasAttribute('srcdoc');
+  if (liveGame()) {
+    if (shownLive && gd) { cssApply(); game('state.speed = 3; render(state);'); }
+    else frame.removeAttribute('srcdoc');               // 진짜 게임을 다시 띄운다 (load 에서 마저)
+  } else if (!sw.html) {
+    frame.srcdoc = '<!DOCTYPE html><title>빈 화면</title>';
+  } else {
+    if (!gameHtml) {
+      try { gameHtml = await (await fetch('index.html', { cache: 'no-store' })).text(); }
+      catch (e) { say('게임 파일을 읽지 못했어요. 게임과 같은 주소에서 여세요.'); return; }
+    }
+    const doc = new DOMParser().parseFromString(gameHtml, 'text/html');
+    doc.querySelectorAll('script').forEach(s => s.remove());   // JavaScript 만 뺀다
+    const base = doc.createElement('base'); base.href = new URL('./', location.href).href; doc.head.prepend(base);
+    frame.srcdoc = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+  }
+  swSay();
+}
+function enterOnoff() {
+  stopTimers(); undoDemos(); clearBoxes(); lastTargets = [];
+  document.querySelectorAll('.trybtn.on').forEach(x => x.classList.remove('on'));
+  paintSwitches();
+  if (liveGame() && gd) game("ui.tab = 'lord'; state.speed = 3; render(state);");
+  swSay();
+}
+function leaveOnoff() {
+  const reload = !liveGame();
+  sw.html = sw.css = sw.js = true;
+  paintSwitches();
+  if (reload) { frame.removeAttribute('srcdoc'); return; }   // load 에서 설명용 마을을 다시 띄운다
+  cssApply();
+  game('state.speed = 0; render(state);');
+  say('위의 단추를 하나 눌러 보세요. 무엇을 짚었는지 여기에서 설명해 주고, 게임 화면에서 그 부분이 빛나요.');
+}
+// 좁은 화면에서는 단추 아래의 게임 화면이 보이게 살짝 내려 준다
+function showStage() {
+  if (!narrowView()) return;
+  const st = document.querySelector('.stagewrap').getBoundingClientRect();
+  if (st.top > innerHeight * 0.6) window.scrollBy({ top: st.top - innerHeight * 0.35, behavior: 'smooth' });
+}
 
 // 게임의 탭 · 작은 탭을 연다 (보이지 않는 칸을 짚기 전에)
 function openTab(tab, sub) {
@@ -388,19 +511,24 @@ const narrowView = () => matchMedia('(max-width: 1000px)').matches;
 document.addEventListener('click', e => {
   const tab = e.target.closest('.controls nav button');
   if (tab) {
+    const was = pane;
     pane = tab.dataset.k;
     document.querySelectorAll('.controls nav button').forEach(b => b.setAttribute('aria-selected', String(b === tab)));
     document.querySelectorAll('.btnpane').forEach(p => { p.hidden = p.id !== 'btn-' + pane; });
     document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== 'pane-' + pane; });
+    if (pane === 'onoff' && was !== 'onoff') enterOnoff();
+    if (was === 'onoff' && pane !== 'onoff') leaveOnoff();
     return;
   }
+  const s = e.target.closest('.sw');
+  if (s) { sw[s.dataset.sw] = !sw[s.dataset.sw]; applySwitches(); showStage(); return; }
+  if (e.target.closest('#swAll')) { sw.html = sw.css = sw.js = true; applySwitches(); showStage(); return; }
   const btn = e.target.closest('.trybtn');
   if (btn) {
     document.querySelectorAll('.trybtn.on').forEach(x => x.classList.remove('on'));
     btn.classList.add('on');
     runItem(TRY[btn.dataset.k][Number(btn.dataset.i)], btn.dataset.k);
-    // 좁은 화면에서는 단추 아래의 게임 화면이 보이게 살짝 내려 준다
-    if (narrowView()) { const st = document.querySelector('.stagewrap').getBoundingClientRect(); if (st.top > innerHeight * 0.6) window.scrollBy({ top: st.top - innerHeight * 0.35, behavior: 'smooth' }); }
+    showStage();
   }
 });
 
