@@ -142,6 +142,15 @@ p.hint { margin: 0 0 6px; }
 .toggle { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; }
 .toggle > button { min-width: 56px; }
 .cnt { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cnt[hidden] { display: none; }
+.cnt + .cnt { margin-top: 6px; }
+
+/* 저장 경고 줄 — 평소에는 숨어 있다 */
+.save-warn { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; padding: 7px 12px;
+  border: 1px solid #7a3a34; border-radius: 8px; background: #2a1715; color: var(--red); font-size: 13px; }
+.save-warn[hidden] { display: none; }
+.save-warn span { flex: 1 1 260px; }
+.save-warn button { border-color: #7a3a34; color: var(--ink); }
 .cnt b { min-width: 70px; text-align: center; font-variant-numeric: tabular-nums; }
 .cnt button { min-width: 34px; padding: 4px 6px; }
 .row-btns { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }

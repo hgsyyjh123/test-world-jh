@@ -1803,9 +1803,35 @@ function todoList(s) {
 
 // ─────────────────────────────────────────────────────────────
 // 7. 저장 — localStorage. 앞에 판 번호(v)를 붙이고, 옛 판(1)은 이어받는다
+//    · 깨진 저장은 지우지 않고 「…-broken」 칸에 따로 남긴다
+//    · 저장이 안 되면 saveInfo.ok 가 false — 화면이 경고를 띄운다
+//    · 다른 창이 같은 마을을 저장하면 saveInfo.yielded — 이 창은 멈추고 저장하지 않는다
 // ─────────────────────────────────────────────────────────────
+const saveInfo = { ok: true, checked: false, yielded: false };
+const brokenKey = () => CFG.saveKey + '-broken';
+
 function saveState(s) {
-  try { localStorage.setItem(CFG.saveKey, JSON.stringify(s)); } catch (e) { /* 저장할 수 없는 곳이면 넘어간다 */ }
+  if (saveInfo.yielded) return false;                  // 다른 창에 넘겨준 동안은 덮어쓰지 않는다
+  try {
+    const str = JSON.stringify(s);
+    localStorage.setItem(CFG.saveKey, str);
+    if (!saveInfo.checked) {                           // 처음 한 번은 다시 읽어 정말 남았는지 본다
+      if (localStorage.getItem(CFG.saveKey) !== str) throw new Error('다시 읽으니 다름');
+      saveInfo.checked = true;
+    }
+    saveInfo.ok = true;
+  } catch (e) {
+    saveInfo.ok = false;                               // 저장을 막은 브라우저 · 자리가 찬 브라우저
+  }
+  return saveInfo.ok;
+}
+
+// 저장 글자 → 마을. 모양이 다르면 던진다 (불러오기 파일도 같은 검사를 거친다)
+function parseSave(raw) {
+  const data = JSON.parse(raw);
+  if (data && data.v === CFG.saveVersion && looksLikeState(data)) return data;
+  if (data && data.v === 1 && data.state) return migrateV1(data.state);
+  throw new Error('모양이 다름');
 }
 
 function loadState() {
@@ -1813,15 +1839,19 @@ function loadState() {
   try { raw = localStorage.getItem(CFG.saveKey); } catch (e) { raw = null; }
   if (!raw) return newState();
   try {
-    const data = JSON.parse(raw);
-    if (data && data.v === CFG.saveVersion && looksLikeState(data)) return data;
-    if (data && data.v === 1 && data.state) return migrateV1(data.state);
-    throw new Error('모양이 다름');
+    return parseSave(raw);
   } catch (e) {
+    let kept = false;
+    try { localStorage.setItem(brokenKey(), raw); kept = true; } catch (e2) { kept = false; }
     const s = newState();
-    say(s, '저장이 깨져 있어 새 판으로 시작했다.');
+    say(s, kept ? '저장이 깨져 있어 새 판으로 시작했다. 깨진 저장은 지우지 않고 따로 남겨 두었다 (기록 탭 → 저장).'
+                : '저장이 깨져 있어 새 판으로 시작했다.');
     return s;
   }
+}
+
+function brokenSave() {
+  try { return localStorage.getItem(brokenKey()); } catch (e) { return null; }
 }
 
 function looksLikeState(s) {
@@ -2631,13 +2661,14 @@ function boot() {
     if (act === 'tab') { ui.tab = arg; ui.why = ''; $('panel').scrollTop = 0; render(state); return; }
     if (act === 'sub') { ui.sub = arg; $('panel').scrollTop = 0; render(state); return; }
     if (act === 'goto') { const [t, sb] = arg.split(':'); ui.tab = t; if (sb) ui.sub = sb; $('panel').scrollTop = 0; render(state); return; }
+    if (saveInfo.yielded) { toast('다른 창에서 이 마을이 열려 있어 이 창은 멈춰 있습니다', true); return; }
     if (act === 'restart') { doRestart(true); return; }
     const fn = ACTS[act];
     if (!fn) return;
     if (CONFIRM[act]) { const q = CONFIRM[act](state, arg); if (q && !confirm(q)) return; }
     ui.why = fn(state, arg) || '';
     if (ui.why) toast(ui.why, true);
-    saveState(state);
+    save();
     ui.holding = false;
     render(state);
   });
@@ -2645,7 +2676,7 @@ function boot() {
 
   // 띄어쓰기 = 멈춤, 1 2 3 4 5 = 빠르기
   document.addEventListener('keydown', e => {
-    if (busy() || e.target.tagName === 'INPUT') return;
+    if (busy() || saveInfo.yielded || e.target.tagName === 'INPUT') return;
     if (e.code === 'Space') { e.preventDefault(); setSpeed(state, state.speed === 0 ? 1 : 0); render(state); return; }
     const k = { 1: 1, 2: 3, 3: 8, 4: 16, 5: 32 }[e.key];
     if (k) { setSpeed(state, k); render(state); }
@@ -2655,14 +2686,71 @@ function boot() {
     if (ask && state.phase === 'play' && !confirm('모든 기록을 지우고 처음부터 시작할까요?')) return;
     const raw = ($('seed-input') ? $('seed-input').value : '').trim();
     const seed = /^\d+$/.test(raw) ? Number(raw) : undefined;
+    adopt(newState(seed));
+  }
+
+  // 마을을 통째로 바꿔 끼운다 — 처음부터 · 파일에서 불러오기 · 다른 창에서 이어 하기
+  function adopt(next) {
     closeBattle(true);
     $('ending').hidden = true;
     endSceneQuiet();
-    state = newState(seed);
-    shownBattle = -1; wasCrowned = false; ui.seenRank = 0; acc = 0; ui.why = '';
-    saveState(state);
+    state = next;
+    shownBattle = state.lastBattle ? state.lastBattle.day : -1;
+    wasCrowned = !!state.crowned; ui.seenRank = state.rank; acc = 0; ui.why = '';
+    save();
     render(state);
   }
+
+  // ── 저장 지키기: 경고 줄 · 파일로 내보내기 · 불러오기 · 다른 창 ──
+  function save() {
+    saveState(state);
+    $('save-warn').hidden = saveInfo.ok || saveInfo.yielded;
+    $('tab-warn').hidden = !saveInfo.yielded;
+  }
+  function showBroken() { $('save-broken-row').hidden = !brokenSave(); }
+
+  function download(text, name) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = el('a', { href: url, download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const today = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+  const exportNow = () => { download(JSON.stringify(state), '북부대공-저장-' + today() + '.json'); toast('마을을 파일로 내보냈습니다'); };
+
+  $('save-export').addEventListener('click', exportNow);
+  $('save-warn-export').addEventListener('click', exportNow);
+  $('save-broken').addEventListener('click', () => { const raw = brokenSave(); if (raw) download(raw, '북부대공-깨진저장-' + today() + '.json'); });
+  $('save-import').addEventListener('click', () => {
+    if (saveInfo.yielded) { toast('다른 창에서 이 마을이 열려 있어 이 창은 멈춰 있습니다', true); return; }
+    $('save-file').value = ''; $('save-file').click();
+  });
+  $('save-file').addEventListener('change', async () => {
+    const f = $('save-file').files[0];
+    if (!f) return;
+    let next;
+    try { next = parseSave(await f.text()); }
+    catch (e) { toast('북부대공 저장 파일이 아니거나 깨져 있어 불러오지 못했습니다', true); return; }
+    if (!confirm('지금 마을을 이 파일의 마을(' + dateText(next.day) + ')로 바꿀까요?\n지금 마을은 사라집니다. 필요하면 먼저 「파일로 내보내기」를 하십시오.')) return;
+    adopt(next);
+    toast('파일에서 마을을 불러왔습니다');
+  });
+
+  // 다른 창이 같은 칸에 저장하면 이 창은 물러난다 (두 창이 0.1초마다 서로 덮어쓰지 않게)
+  window.addEventListener('storage', e => {
+    if (e.key !== CFG.saveKey || e.newValue === null || saveInfo.yielded) return;
+    saveInfo.yielded = true;
+    save();
+  });
+  $('tab-take').addEventListener('click', () => {
+    let next = null;
+    try { const raw = localStorage.getItem(CFG.saveKey); if (raw) next = parseSave(raw); } catch (e) { next = null; }
+    saveInfo.yielded = false;
+    adopt(next || state);                              // 다른 창이 마지막에 남긴 마을을 받아 이어 간다
+    toast('이 창에서 이어 합니다. 다른 창은 멈춥니다');
+  });
+  showBroken();
+  save();
   $('ending-restart').addEventListener('click', () => doRestart(false));
   $('ending-continue').addEventListener('click', () => { $('ending').hidden = true; });
 
@@ -2786,7 +2874,7 @@ function boot() {
     const now = performance.now();
     const dt = now - last;
     last = now;
-    if (state.phase !== 'play' || state.speed === 0 || busy()) return;   // 창이나 싸움 장면이 떠 있는 동안 시간은 멈춘다
+    if (state.phase !== 'play' || state.speed === 0 || busy() || saveInfo.yielded) return;   // 창이나 싸움 장면이 떠 있는 동안 · 다른 창에 넘겨준 동안 시간은 멈춘다
     acc += dt * state.speed;
     let steps = 0;
     while (acc >= CFG.dayMs && steps < CFG.maxStepsPerTick) {
@@ -2797,7 +2885,7 @@ function boot() {
     }
     if (steps >= CFG.maxStepsPerTick) acc = 0;
     if (!steps) return;
-    saveState(state);
+    save();
     draw();
     if (state.lastBattle && state.lastBattle.day !== shownBattle) {
       shownBattle = state.lastBattle.day;

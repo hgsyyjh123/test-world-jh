@@ -24,6 +24,16 @@
     </span>
   </header>
 
+  <!-- 저장 경고 — 저장이 안 될 때 · 다른 창이 같은 마을을 열었을 때만 보인다 -->
+  <div class="save-warn" id="save-warn" role="alert" hidden>
+    <span>⚠ 이 브라우저에 저장이 되지 않고 있습니다. 창을 닫으면 지금 마을이 사라집니다.</span>
+    <button type="button" id="save-warn-export">파일로 받아 두기</button>
+  </div>
+  <div class="save-warn" id="tab-warn" role="alert" hidden>
+    <span>⚠ 다른 창에서도 이 마을이 열려 있습니다. 두 창이 서로의 저장을 덮어쓰지 않도록 이 창은 멈춰 두었습니다.</span>
+    <button type="button" id="tab-take">이 창에서 이어 하기</button>
+  </div>
+
   <!-- 자원 카드 -->
   <section class="res" aria-label="마을의 살림">
     <div class="pill"><div class="k"><i class="dot" style="background:var(--gold)"></i>영주의 금고</div><div class="v" id="r-stone"></div><div class="d" id="r-stone-d"></div></div>
@@ -161,6 +171,19 @@
             <div class="cnt">
               <input type="text" inputmode="numeric" id="seed-input" placeholder="씨앗 (비우면 아무것이나)" aria-label="씨앗">
               <button type="button" class="danger" data-act="restart">처음부터</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>저장</h2>
+            <p class="hint">마을은 이 브라우저에 저절로 남습니다. 브라우저 기록을 지우거나 다른 컴퓨터로 옮길 때를 위해 파일로 받아 둘 수 있습니다.</p>
+            <div class="cnt">
+              <button type="button" id="save-export">파일로 내보내기</button>
+              <button type="button" id="save-import">파일에서 불러오기</button>
+              <input type="file" id="save-file" accept=".json,application/json" hidden>
+            </div>
+            <div class="cnt" id="save-broken-row" hidden>
+              <button type="button" id="save-broken">깨진 저장 받기</button>
+              <span class="hint">읽지 못해 따로 남겨 둔 옛 저장입니다.</span>
             </div>
           </div>
           <div class="card">
