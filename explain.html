@@ -305,7 +305,9 @@ frame.addEventListener('load', () => {
   // 설명용 마을: 10년 돌린 마을을 멈춰 둔다
   game(`state = newState(42); state.delegate.knight = true;
         for (let i = 0; i < 10 * 48; i++) stepDay(state);
-        state.speed = 0; state.lastBattle = null; ui.tab = 'lord'; saveState(state); render(state);`);
+        state.speed = 0; state.lastBattle = null; ui.tab = 'lord'; ui.seenRank = state.rank;
+        ['ending', 'promo', 'battle'].forEach(id => { const m = document.getElementById(id); if (m) m.hidden = true; });
+        saveState(state); render(state);`);   // 예전 설명용 저장에서 떠 있던 창(끝 · 승급 · 보고)은 닫는다
   gd.addEventListener('scroll', redraw, true);
   gw.addEventListener('resize', redraw);
   if (pane === 'onoff') { game('state.speed = 3; render(state);'); swSay(); }
@@ -602,6 +604,7 @@ const DEMO = {
     game('state.wave.day = state.day + 1; state.speed = 3; render(state);');
     say('<b>괴물 떼(범람)</b> — 게임에서는 해마다 구멍 밑에서 괴물 떼가 올라와요. 그날을 내일로 당기고 시간을 3배로 흘려 봤어요. 잠시 뒤 그림 위에서 마을 사람들이 괴물 떼를 막는 장면이 나와요.');
     const poll = () => {
+      if (!gd.getElementById('battle').hidden) return poll2();   // 「동작 줄이기」를 켠 컴퓨터는 장면 없이 바로 보고 창
       if (game('!!ui.scene')) { light([{ sel: '#fight', label: '#fight — JavaScript가 꺼내 보인 칸', color: COLOR.js }, { sel: '#scene', label: 'drawBattle', color: COLOR.js }]); say('<b>괴물 떼를 막는 장면</b> — HTML에 숨겨 두었던 위쪽 띠(#fight)를 JavaScript가 꺼내 보여 주고, 그림판에는 괴물 떼와 깃발을 그려요.'); return later(250, poll2); }
       later(150, poll);
     };

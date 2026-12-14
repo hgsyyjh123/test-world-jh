@@ -265,6 +265,9 @@ p.hint { margin: 0 0 6px; }
 .modal li { margin: 3px 0; }
 .modal .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .modal .foot button[hidden] { display: none; }
+.modal li.missed { list-style: none; margin: 0 0 8px -18px; padding: 6px 10px; border-left: 3px solid var(--gold); background: rgba(240, 198, 116, 0.08); color: var(--ink); }
+#promo-next-card[hidden] { display: none; }
+#promo-next li.done { color: var(--green); }
 .big-name { font-family: var(--serif); font-size: 20px; text-align: center; margin: 14px 0; }
 .vs { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin: 10px 0; font-variant-numeric: tabular-nums; }
 .vsbar { height: 10px; border-radius: 5px; background: #5a2a26; overflow: hidden; }
@@ -288,4 +291,9 @@ p.hint { margin: 0 0 6px; }
   #tabs button span { display: none; }
   .fl { grid-template-columns: 34px minmax(0, 1fr) auto; }
   .fl span:nth-of-type(3) { display: none; }
+}
+
+/* 운영체제의 「동작 줄이기」를 따른다: 깜빡임 · 미끄러짐을 멈춘다 (싸움 장면은 script.js 가 건너뛴다) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

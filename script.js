@@ -204,6 +204,13 @@ const CFG = {
     { name: '북부대공',    pop: 120, won: 20, knights: 8, keep: 5, great: 7, depth: 8 },
   ],
 
+  // ── 밸런스 목표 — targetTest() 가 이 범위로 판정한다 ──
+  targets: {
+    crownYear: [30, 40],     // ◆ 기사에게 맡기고 보통 세금(20%)이면 북부대공이 되는 해 (여러 판의 가운데값)
+    heavyNotFaster: true,    // 무거운 세금(35%) 판이 보통 세금 판보다 빨리 대공이 되면 안 된다
+  },
+  closeCall: 0.15,           // ◆ 막았어도 여유가 적의 전력의 이 비율보다 적으면 보고 창에 「아슬아슬」
+
   names: ['한스', '브론', '엘다', '카린', '토르벤', '미라', '오스카', '레나', '굴드', '이바',
           '세린', '다그', '에릭', '하랄', '시그리드', '볼카', '루네', '페터', '앙카', '토마',
           '잉그리드', '비요른', '아스트리드', '울프', '헬가', '스벤', '프레야', '군나르', '리브', '올라프',
@@ -1105,8 +1112,16 @@ function wave(s) {
     // 뚫리면 팀에 내린 지침을 거둔다
     for (const t of s.teams) { t.floor = 0; t.stance = Math.max(0, t.stance - 1); }
   }
+  // 놓친 한 수: 얼마나 모자랐나(남았나), 싸울 사람 한 명 · 방벽 한 단계가 방어력을 얼마나 보태나
+  const mul = defenseMul(s);
+  const fighters = sum(units, u => u.members.length + (u.knight ? 1 : 0));
+  const hint = {
+    gap: W - D,
+    perFighter: fighters ? Math.round(sum(units, u => u.power) * mul / fighters) : 0,
+    wallStep: Math.round((D / mul + CFG.wallFlat) * (mul + CFG.wallRate) - D),
+  };
   s.lastBattle = {
-    day: s.day, name, great: s.wave.great, power: W, defense: D, held, crushed, bigWin,
+    day: s.day, name, great: s.wave.great, power: W, defense: D, held, crushed, bigWin, hint,
     units: report, helpers: Math.round(helpers * defenseMul(s)),
     hurt: hurt.filter(e => !dead.includes(e)).map(e => e.name), dead: [...new Set(dead)].map(e => e.name), lostFund,
   };
@@ -1914,18 +1929,42 @@ function selfTest(years = 60, runs = 1, opts = {}) {
       peakPop = Math.max(peakPop, s.people.length);
       if (s.day % (CFG.yearDays * (years > 30 ? 5 : 1)) === 0 && runs === 1) table.push(summaryRow(s));
     }
-    if (runs === 1) console.table(table);
+    if (runs === 1 && !opts.quiet) console.table(table);
     results.push({
       판: r + 1, 씨앗: s.seed, 끝: s.phase === 'play' ? '살아 있음' : '잃음 ' + dateText(s.day),
       주민: s.people.length, 모험가: s.adventurers.length, 기사: knightsOf(s).length, 연층: s.depth,
       막음: s.won, 뚫림: breaches, 작위: CFG.ranks[s.rank].name, 대공된해: crownYear, 문제: problems.length,
     });
-    if (problems.length) console.warn('깨진 값', problems);
+    if (problems.length && !opts.quiet) console.warn('깨진 값', problems);
   }
-  if (runs > 1) console.table(results);
+  if (runs > 1 && !opts.quiet) console.table(results);
   const broken = results.reduce((t, x) => t + x.문제, 0);
-  console.log(broken ? '깨진 값이 ' + broken + '번 나왔습니다.' : years + '년 × ' + runs + '판: NaN · 음수 없음.');
+  if (!opts.quiet) console.log(broken ? '깨진 값이 ' + broken + '번 나왔습니다.' : years + '년 × ' + runs + '판: NaN · 음수 없음.');
   return results;
+}
+
+// 밸런스 목표 시험 — 콘솔에서 targetTest() · targetTest(60, 10)
+// CFG.targets 의 범위를 벗어나면 「실패」라고 알린다. 「너무 쉬움」 같은 약점이 시험 실패로 드러나게 한다.
+function targetTest(years = 60, runs = 5) {
+  const T = CFG.targets;
+  const crownYears = rs => rs.map(r => (r.대공된해 === '-' ? Infinity : r.대공된해));
+  const median = a => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const show = y => (Number.isFinite(y) ? y + '년' : years + '년 안에 못 됨');
+  const normal = median(crownYears(selfTest(years, runs, { knight: true, tax: 20, seed: 1000, quiet: true })));
+  const heavy = median(crownYears(selfTest(years, runs, { knight: true, tax: 35, seed: 1000, quiet: true })));
+  const [lo, hi] = T.crownYear;
+  const rows = [{
+    목표: '기사에게 맡기고 보통 세금이면 대공이 되는 해', 기준: lo + '~' + hi + '년', 실제: show(normal),
+    판정: normal < lo ? '실패 — 너무 쉬움' : normal > hi ? '실패 — 너무 어려움' : '통과',
+  }];
+  if (T.heavyNotFaster) rows.push({
+    목표: '무거운 세금이 보통 세금보다 빠르지 않음', 기준: '35% ≥ 20%', 실제: show(heavy) + ' / ' + show(normal),
+    판정: heavy >= normal ? '통과' : '실패 — 무거운 세금이 늘 정답',
+  });
+  console.table(rows);
+  const pass = rows.every(r => r.판정 === '통과');
+  console.log(pass ? '밸런스 목표를 모두 지켰습니다.' : '밸런스 목표를 벗어났습니다 (' + years + '년 × ' + runs + '판). CFG 숫자를 고칠 때입니다.');
+  return { pass, rows };
 }
 
 function summaryRow(s) {
@@ -2646,7 +2685,9 @@ function boot() {
   ctx.imageSmoothingEnabled = false;
 
   const draw = () => { if (ui.holding) { ui.dirty = true; return; } ui.dirty = false; render(state); };
-  const busy = () => !$('battle').hidden || !$('ending').hidden || !!ui.scene;
+  const busy = () => !$('battle').hidden || !$('ending').hidden || !$('promo').hidden || !!ui.scene;
+  // 운영체제에서 「동작 줄이기」를 켰으면 싸움 장면 없이 바로 보고 창을 띄운다
+  const calmMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 단추를 누르고 있는 동안에는 다시 그리지 않는다 (단추가 달아나지 않게)
   document.addEventListener('pointerdown', () => { ui.holding = true; });
@@ -2692,6 +2733,7 @@ function boot() {
   // 마을을 통째로 바꿔 끼운다 — 처음부터 · 파일에서 불러오기 · 다른 창에서 이어 하기
   function adopt(next) {
     closeBattle(true);
+    closePromo(true);
     $('ending').hidden = true;
     endSceneQuiet();
     state = next;
@@ -2777,7 +2819,8 @@ function boot() {
     lines.push('죽은 사람 — ' + (b.dead.length ? b.dead.join(' · ') : '없음'));
     if (b.lostFund) lines.push('짓밟히고 불탄 살림 — 마석 ' + big(b.lostFund) + ', 곳간의 식량 · 나무 · 철도 잃었다');
     if (!b.held && !fallen) lines.push('연이어 ' + state.losses + '번째 — ' + CFG.fallAfter + '번이면 마을을 잃는다. 팀의 지침을 거두었다.');
-    $('battle-lines').replaceChildren(...lines.map(t => el('li', { text: t })));
+    const missed = missedMove(b);
+    $('battle-lines').replaceChildren(...(missed ? [el('li', { class: 'missed', text: missed })] : []), ...lines.map(t => el('li', { text: t })));
     $('battle').hidden = false;
     const close = $('battle-close');
     close.textContent = fallen ? '폐허를 뒤로한다' : '확인';
@@ -2789,6 +2832,24 @@ function boot() {
       close.textContent = '확인 (' + left + ')';
       if (left <= 0) closeBattle();
     }, 1000);
+  }
+  // 놓친 한 수 — 보고 창 맨 위의 한 줄 (옛 저장의 싸움에는 숫자가 없어 건너뛴다)
+  function missedMove(b) {
+    const h = b.hint;
+    if (!h) return '';
+    if (b.held) {
+      const margin = -h.gap, pct = Math.round(margin / Math.max(1, b.power) * 100);
+      return margin < b.power * CFG.closeCall
+        ? '아슬아슬 — 여유가 ' + big(margin) + '(' + pct + '%)뿐이었어요. 다음 범람은 더 셀 수 있으니 방벽이나 싸울 사람을 보태 두세요.'
+        : '여유 — 방어력이 ' + big(margin) + '(' + pct + '%) 남았어요.';
+    }
+    const ways = [];
+    if (h.perFighter > 0) ways.push('싸울 사람 약 ' + Math.ceil(h.gap / h.perFighter) + '명 더');
+    if (h.wallStep > 0) ways.push('방벽 ' + Math.ceil(h.gap / h.wallStep) + '단계 더');
+    const far = b.power >= b.defense * 2;            // 적이 두 배 넘게 셌으면, 한 번에 메울 수 없다고 솔직히 말한다
+    return '놓친 한 수 — ' + (far ? '적의 전력이 우리 방어력의 ' + (b.power / Math.max(1, b.defense)).toFixed(1) + '배였어요. ' : '') +
+      '방어력이 ' + big(h.gap) + ' 모자랐어요.' + (ways.length ? ' ' + ways.join(', 또는 ') + '였으면 막을 수 있었어요.' : '') +
+      (far ? ' 한 번에 메우기 어려운 차이라, 다음 범람까지 조금씩 쌓아 두세요.' : '');
   }
   function stopCount() { if (battleTimer) clearInterval(battleTimer); battleTimer = null; if (state.phase === 'play') $('battle-close').textContent = '확인'; }
   function closeBattle(silent) {
@@ -2813,8 +2874,38 @@ function boot() {
   function afterBattle() {
     if (state.phase === 'fallen') openEnding(false);
     else if (state.crowned && !wasCrowned) { wasCrowned = true; ui.seenRank = state.rank; openEnding(true); }
-    else if (state.rank > ui.seenRank) { ui.seenRank = state.rank; toast('작위가 올랐습니다 — 「' + CFG.ranks[state.rank].name + '」'); }
+    else if (state.rank > ui.seenRank) { ui.seenRank = state.rank; openPromo(); }
   }
+
+  // 승급 창 — 무엇이 달라졌고, 다음 작위까지 무엇이 남았나
+  let promoTimer = null;
+  function openPromo() {
+    const r = state.rank;
+    $('promo-title').textContent = '「' + CFG.ranks[r].name + '」이 되었습니다';
+    $('promo-sub').textContent = dateText(state.day) + ' · 왕국이 영주의 작위를 올렸습니다.';
+    $('promo-lines').replaceChildren(
+      el('li', { text: '해마다 유랑민이 정착하러 올 기회가 한 번 더 늘었어요.' }),
+      el('li', { text: '모험가가 이 마을을 더 자주 찾아와요.' }));
+    const g = nextGoal(state);
+    $('promo-next-card').hidden = !g;
+    if (g) {
+      $('promo-next-title').textContent = '다음 작위 「' + g.name + '」까지';
+      $('promo-next').replaceChildren(...g.checks.map(c => el('li', { class: c.have >= c.need ? 'done' : '',
+        text: c.label + ' ' + big(c.have) + ' / ' + big(c.need) + (c.have >= c.need ? ' ✓' : '') })));
+    }
+    $('promo').hidden = false;
+    let left = 8;                                     // ◆ 8초 뒤 저절로 닫힌다 (싸움 보고 창은 5초)
+    const close = $('promo-close');
+    close.textContent = '확인 (' + left + ')';
+    promoTimer = setInterval(() => { left -= 1; close.textContent = '확인 (' + left + ')'; if (left <= 0) closePromo(); }, 1000);
+  }
+  function closePromo(silent) {
+    if (promoTimer) clearInterval(promoTimer);
+    promoTimer = null;
+    $('promo').hidden = true;
+    if (!silent) afterBattle();
+  }
+  $('promo-close').addEventListener('click', () => closePromo());
 
   // 싸움 장면이 끝나면 보고 창
   function startScene(b) {
@@ -2890,7 +2981,7 @@ function boot() {
     if (state.lastBattle && state.lastBattle.day !== shownBattle) {
       shownBattle = state.lastBattle.day;
       acc = 0;
-      if (state.options.noScene) report(state.lastBattle); else startScene(state.lastBattle);
+      if (state.options.noScene || calmMotion()) report(state.lastBattle); else startScene(state.lastBattle);
     } else {
       afterBattle();
     }
